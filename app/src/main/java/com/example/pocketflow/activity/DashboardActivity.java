@@ -31,6 +31,7 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView expenseTotal;
     private TextView balanceTotal;
     private ActivityResultLauncher<Intent> transactionEditor;
+    private ActivityResultLauncher<Intent> historyLauncher;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -48,7 +49,12 @@ public class DashboardActivity extends AppCompatActivity {
         transactionEditor = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             if (result.getResultCode() == RESULT_OK) renderDashboard();
         });
+        historyLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+            if (result.getResultCode() == RESULT_OK) renderDashboard();
+        });
         findViewById(R.id.addButton).setOnClickListener(v -> openTransactionEditor(-1));
+        findViewById(R.id.historyButton).setOnClickListener(v ->
+                historyLauncher.launch(new Intent(this, TransactionHistoryActivity.class)));
     }
 
     @Override protected void onResume() {

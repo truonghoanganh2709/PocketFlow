@@ -47,6 +47,19 @@ public final class FinanceCalculator {
         return ordered;
     }
 
+    public static ArrayList<Transaction> filterByType(ArrayList<Transaction> transactions, String filter) {
+        if (!"INCOME".equals(filter) && !"EXPENSE".equals(filter)) {
+            return new ArrayList<>(transactions);
+        }
+        ArrayList<Transaction> filtered = new ArrayList<>();
+        for (Transaction transaction : transactions) {
+            if (filter.equals(transaction.getType())) {
+                filtered.add(transaction);
+            }
+        }
+        return filtered;
+    }
+
     /** Immutable values calculated for one calendar month. */
     public static final class MonthlySummary {
         private final long incomeTotal;
