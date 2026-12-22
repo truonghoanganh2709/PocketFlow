@@ -1,10 +1,16 @@
 <resources>
     <string name="app_name">PocketFlow</string>
     <string name="dashboard_title">Giao dịch</string>
+    <string name="transactions_subtitle">Theo dõi thu nhập và chi tiêu của bạn</string>
+    <string name="transactions_empty">Chưa có giao dịch nào.\nThêm giao dịch đầu tiên để bắt đầu.</string>
+    <string name="transaction_details">Thông tin giao dịch</string>
+    <string name="transaction_details_hint">Nhập thông tin để lưu vào sổ thu chi</string>
     <string name="add_transaction">Thêm giao dịch</string>
     <string name="edit_transaction">Sửa giao dịch</string>
     <string name="description">Mô tả</string>
+    <string name="description_hint">Ví dụ: Ăn trưa với bạn bè</string>
     <string name="amount">Số tiền (đồng)</string>
+    <string name="amount_hint">Ví dụ: 150000</string>
     <string name="type">Loại giao dịch</string>
     <string name="category">Danh mục</string>
     <string name="date">Ngày giao dịch</string>

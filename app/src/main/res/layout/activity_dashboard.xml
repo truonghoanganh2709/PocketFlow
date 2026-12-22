@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="24dp" android:background="@color/light_gray">
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dashboard_title" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/navy" />
-    <Button android:id="@+id/addButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/add_transaction" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp" android:background="@color/light_gray">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dashboard_title" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/navy" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/transactions_subtitle" android:textSize="14sp" android:textColor="@color/navy" />
+    <Button android:id="@+id/addButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="20dp" android:text="@string/add_transaction" android:textAllCaps="false" android:textStyle="bold" android:textColor="@color/white" android:backgroundTint="@color/emerald" />
+    <TextView android:id="@+id/emptyText" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/transactions_empty" android:textColor="@color/navy" android:textSize="16sp" android:visibility="gone" />
+    <ScrollView android:id="@+id/transactionScroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="12dp">
+        <LinearLayout android:id="@+id/transactionList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </ScrollView>
 </LinearLayout>

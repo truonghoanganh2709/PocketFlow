@@ -73,7 +73,10 @@ public class AddEditTransactionActivity extends AppCompatActivity {
         if (error != null) { Toast.makeText(this, error, Toast.LENGTH_LONG).show(); return; }
         try {
             Transaction t = new Transaction(transactionId, description.getText().toString().trim(), Long.parseLong(amount.getText().toString().trim()), txType, keys[category.getSelectedItemPosition()], selectedDate.toString());
-            if (transactionId < 0) transactionId = database.insert(t); else if (!database.update(t)) throw new IllegalStateException("Update failed");
+            if (transactionId < 0) {
+                transactionId = database.insert(t);
+                if (database.getById(transactionId) == null) throw new IllegalStateException("Inserted transaction could not be read back");
+            } else if (!database.update(t) || database.getById(transactionId) == null) throw new IllegalStateException("Update failed");
             setResult(RESULT_OK, new Intent().putExtra(EXTRA_TRANSACTION_ID, transactionId)); Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show(); finish();
         } catch (RuntimeException e) { Toast.makeText(this, R.string.storage_error, Toast.LENGTH_LONG).show(); }
     }

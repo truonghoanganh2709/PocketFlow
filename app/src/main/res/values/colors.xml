@@ -4,4 +4,6 @@
     <color name="emerald">#FF0F9D6E</color>
     <color name="white">#FFFFFFFF</color>
     <color name="light_gray">#FFF4F6F8</color>
+    <color name="muted">#FF667085</color>
+    <color name="border">#FFE1E7EC</color>
 </resources>

@@ -14,8 +14,8 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 **Purpose**: Align the existing Android module and shared visual/language resources with the implementation plan.
 
-- [ ] T001 Verify Java 11 and the required AppCompat, Material Components, RecyclerView, and ConstraintLayout dependencies in app/build.gradle.kts and gradle/libs.versions.toml; add only missing dependencies using the version catalog.
-- [ ] T002 [P] Replace starter app text and define Vietnamese shared strings, palette colors, and app theme in app/src/main/res/values/strings.xml, app/src/main/res/values/colors.xml, and app/src/main/res/values/themes.xml.
+- [x] T001 Verify Java 11 and the required AppCompat, Material Components, RecyclerView, and ConstraintLayout dependencies in app/build.gradle.kts and gradle/libs.versions.toml; add only missing dependencies using the version catalog.
+- [x] T002 [P] Replace starter app text and define Vietnamese shared strings, palette colors, and app theme in app/src/main/res/values/strings.xml, app/src/main/res/values/colors.xml, and app/src/main/res/values/themes.xml.
 - [ ] T003 Register DashboardActivity, AddEditTransactionActivity, and TransactionHistoryActivity and make DashboardActivity the launcher in app/src/main/AndroidManifest.xml.
 
 ---
@@ -24,8 +24,8 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 **Purpose**: Establish shared package and activity conventions before story implementation.
 
-- [ ] T004 Create the minimal launcher DashboardActivity shell and its initial layout in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java and app/src/main/res/layout/activity_dashboard.xml so the app has a valid entry point for the first story.
-- [ ] T005 Add shared Vietnamese navigation, save, cancel, confirmation, empty-state, and storage-error string resources in app/src/main/res/values/strings.xml.
+- [x] T004 Create the minimal launcher DashboardActivity shell and its initial layout in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java and app/src/main/res/layout/activity_dashboard.xml so the app has a valid entry point for the first story.
+- [x] T005 Add shared Vietnamese navigation, save, cancel, confirmation, empty-state, and storage-error string resources in app/src/main/res/values/strings.xml.
 
 **Checkpoint**: Module dependencies, manifest entry points, and shared resources are ready for story work.
 
@@ -39,18 +39,18 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 ### Verification tasks
 
-- [ ] T006 [P] [US1] Add unit checks for required fields, positive amounts, valid type/category pairs, and rejection of future dates in app/src/test/java/com/example/pocketflow/business/TransactionValidatorTest.java.
-- [ ] T007 [P] [US1] Add SQLite CRUD and persistence checks for valid records and failed-write behavior in app/src/androidTest/java/com/example/pocketflow/database/TransactionDatabaseHelperTest.java.
+- [x] T006 [P] [US1] Add unit checks for required fields, positive amounts, valid type/category pairs, and rejection of future dates in app/src/test/java/com/example/pocketflow/business/TransactionValidatorTest.java.
+- [x] T007 [P] [US1] Add SQLite CRUD and persistence checks for valid records and failed-write behavior in app/src/androidTest/java/com/example/pocketflow/database/TransactionDatabaseHelperTest.java.
 
 ### Implementation tasks
 
-- [ ] T008 [US1] Create the Transaction model with fields defined by data-model.md: Transaction.id, Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/model/Transaction.java.
-- [ ] T009 [US1] Create the six-column transactions table and implement SQLiteOpenHelper create/read/update/delete operations using data-model.md definitions for Transaction.id, Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/database/TransactionDatabaseHelper.java.
-- [ ] T010 [US1] Implement form validation, transaction type/category options, and future-date rejection per data-model.md Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/business/TransactionValidator.java.
-- [ ] T011 [US1] Build the Vietnamese add/edit XML form with description, amount, type, dependent category choices, date control, save, cancel, and delete action in app/src/main/res/layout/activity_add_edit_transaction.xml.
-- [ ] T012 [US1] Implement AddEditTransactionActivity to load an existing ID or create a new transaction, use DatePickerDialog, validate before writes, display Vietnamese database errors, and return a success result in app/src/main/java/com/example/pocketflow/activity/AddEditTransactionActivity.java.
-- [ ] T013 [US1] Add a localized delete confirmation dialog flow to AddEditTransactionActivity; cancellation must not call database deletion and confirmation must report success only after deletion succeeds in app/src/main/java/com/example/pocketflow/activity/AddEditTransactionActivity.java.
-- [ ] T014 [US1] Add transaction creation and editing navigation from the dashboard using explicit Intent extras/results in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
+- [x] T008 [US1] Create the Transaction model with fields defined by data-model.md: Transaction.id, Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/model/Transaction.java.
+- [x] T009 [US1] Create the six-column transactions table and implement SQLiteOpenHelper create/read/update/delete operations using data-model.md definitions for Transaction.id, Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/database/TransactionDatabaseHelper.java.
+- [x] T010 [US1] Implement form validation, transaction type/category options, and future-date rejection per data-model.md Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/business/TransactionValidator.java.
+- [x] T011 [US1] Build the Vietnamese add/edit XML form with description, amount, type, dependent category choices, date control, save, cancel, and delete action in app/src/main/res/layout/activity_add_edit_transaction.xml.
+- [x] T012 [US1] Implement AddEditTransactionActivity to load an existing ID or create a new transaction, use DatePickerDialog, validate before writes, display Vietnamese database errors, and return a success result in app/src/main/java/com/example/pocketflow/activity/AddEditTransactionActivity.java.
+- [x] T013 [US1] Add a localized delete confirmation dialog flow to AddEditTransactionActivity; cancellation must not call database deletion and confirmation must report success only after deletion succeeds in app/src/main/java/com/example/pocketflow/activity/AddEditTransactionActivity.java.
+- [x] T014 [US1] Add transaction creation and editing navigation from the dashboard using explicit Intent extras/results in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
 
 **Checkpoint**: Transaction CRUD and validation work independently of dashboard summaries and history filters.
 

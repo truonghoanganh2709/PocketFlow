@@ -13,7 +13,12 @@ public class TransactionDatabaseHelper extends SQLiteOpenHelper {
     private static final int DATABASE_VERSION = 1;
     private static final String TABLE = "transactions";
 
-    public TransactionDatabaseHelper(Context context) { super(context, DATABASE_NAME, null, DATABASE_VERSION); }
+    public TransactionDatabaseHelper(Context context) { this(context, DATABASE_NAME); }
+
+    /** Package-visible database-name seam keeps instrumentation databases isolated. */
+    TransactionDatabaseHelper(Context context, String databaseName) {
+        super(context, databaseName, null, DATABASE_VERSION);
+    }
 
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE transactions (id INTEGER PRIMARY KEY AUTOINCREMENT, description TEXT NOT NULL, amount INTEGER NOT NULL, type TEXT NOT NULL, category TEXT NOT NULL, date TEXT NOT NULL)");
@@ -22,7 +27,10 @@ public class TransactionDatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS transactions"); onCreate(db);
     }
     public long insert(Transaction item) {
-        ContentValues v = values(item); return getWritableDatabase().insertOrThrow(TABLE, null, v);
+        ContentValues v = values(item);
+        long id = getWritableDatabase().insertOrThrow(TABLE, null, v);
+        if (id <= 0) throw new IllegalStateException("SQLite did not insert the transaction");
+        return id;
     }
     public boolean update(Transaction item) {
         return getWritableDatabase().update(TABLE, values(item), "id=?", new String[]{String.valueOf(item.getId())}) == 1;
