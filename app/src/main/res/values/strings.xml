@@ -1,3 +1,24 @@
 <resources>
-    <string name="app_name">pocketflow</string>
+    <string name="app_name">PocketFlow</string>
+    <string name="dashboard_title">Giao dịch</string>
+    <string name="add_transaction">Thêm giao dịch</string>
+    <string name="edit_transaction">Sửa giao dịch</string>
+    <string name="description">Mô tả</string>
+    <string name="amount">Số tiền (đồng)</string>
+    <string name="type">Loại giao dịch</string>
+    <string name="category">Danh mục</string>
+    <string name="date">Ngày giao dịch</string>
+    <string name="income">Thu nhập</string>
+    <string name="expense">Chi tiêu</string>
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
+    <string name="delete">Xóa giao dịch</string>
+    <string name="delete_confirm_title">Xác nhận xóa</string>
+    <string name="delete_confirm_message">Bạn có chắc muốn xóa giao dịch này?</string>
+    <string name="saved">Đã lưu giao dịch.</string>
+    <string name="deleted">Đã xóa giao dịch.</string>
+    <string name="storage_error">Không thể lưu thay đổi. Vui lòng thử lại.</string>
+    <string name="transaction_missing">Không tìm thấy giao dịch.</string>
+    <string-array name="income_categories"><item>Lương</item><item>Thưởng</item><item>Đầu tư</item><item>Thu nhập khác</item></string-array>
+    <string-array name="expense_categories"><item>Ăn uống</item><item>Di chuyển</item><item>Mua sắm</item><item>Giải trí</item><item>Hóa đơn</item><item>Sức khỏe</item><item>Giáo dục</item><item>Chi tiêu khác</item></string-array>
 </resources>

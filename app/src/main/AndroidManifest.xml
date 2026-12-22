@@ -11,8 +11,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Pocketflow">
+        <activity android:name=".activity.AddEditTransactionActivity" android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".activity.DashboardActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.Pocketflow"
