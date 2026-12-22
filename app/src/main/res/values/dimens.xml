@@ -1,0 +1,9 @@
+<resources>
+    <dimen name="dashboard_padding">20dp</dimen>
+    <dimen name="dashboard_section_spacing">22dp</dimen>
+    <dimen name="dashboard_card_padding">14dp</dimen>
+    <dimen name="dashboard_summary_text_size">18sp</dimen>
+    <dimen name="dashboard_balance_text_size">24sp</dimen>
+    <dimen name="dashboard_row_padding">16dp</dimen>
+    <dimen name="dashboard_row_gap">10dp</dimen>
+</resources>
