@@ -2,6 +2,7 @@ package com.example.pocketflow.preferences;
 
 import android.content.SharedPreferences;
 import org.junit.Test;
+import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -9,6 +10,7 @@ import java.util.Set;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class FinancePreferencesTest {
@@ -65,6 +67,71 @@ public class FinancePreferencesTest {
         storage.commitResult = false;
         assertFalse(preferences.setHistoryFilter(FinancePreferences.FILTER_INCOME));
         assertEquals(FinancePreferences.FILTER_EXPENSE, preferences.getHistoryFilter());
+    }
+
+    @Test
+    public void distinguishesUnsetMonthFromConfiguredZeroBudget() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+        YearMonth dec = YearMonth.of(2026, 12);
+
+        assertFalse(preferences.hasMonthlyBudget(dec));
+        assertNull(preferences.getMonthlyBudget(dec));
+
+        assertTrue(preferences.setMonthlyBudget(dec, 0L));
+        FinancePreferences reopened = new FinancePreferences(storage);
+        assertTrue(reopened.hasMonthlyBudget(dec));
+        assertEquals(Long.valueOf(0L), reopened.getMonthlyBudget(dec));
+    }
+
+    @Test
+    public void isolatesMonthlyBudgetsAcrossMonthKeysAndRetainsHistory() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences writer = new FinancePreferences(storage);
+        YearMonth nov = YearMonth.of(2026, 11);
+        YearMonth dec = YearMonth.of(2026, 12);
+        YearMonth jan = YearMonth.of(2027, 1);
+
+        assertTrue(writer.setMonthlyBudget(nov, 3000000L));
+        assertTrue(writer.setMonthlyBudget(dec, 5000000L));
+        assertTrue(writer.setMonthlyBudget(dec, 4500000L));
+
+        FinancePreferences reader = new FinancePreferences(storage);
+        assertEquals(Long.valueOf(3000000L), reader.getMonthlyBudget(nov));
+        assertEquals(Long.valueOf(4500000L), reader.getMonthlyBudget(dec));
+        assertNull(reader.getMonthlyBudget(jan));
+        assertFalse(reader.hasMonthlyBudget(jan));
+    }
+
+    @Test
+    public void rejectsNegativeBudgetAmountsAndInvalidMonthKeys() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+
+        assertTrue(preferences.setMonthlyBudget("2026-12", 2000000L));
+        assertFalse(preferences.setMonthlyBudget("2026-12", -1L));
+        assertFalse(preferences.setMonthlyBudget("2026-12", -50000L));
+        assertFalse(preferences.setMonthlyBudget((String) null, 100000L));
+        assertFalse(preferences.setMonthlyBudget("", 100000L));
+        assertFalse(preferences.setMonthlyBudget("2026-13", 100000L));
+        assertFalse(preferences.setMonthlyBudget("2026-00", 100000L));
+        assertFalse(preferences.setMonthlyBudget("2026/12", 100000L));
+        assertFalse(preferences.setMonthlyBudget((YearMonth) null, 100000L));
+
+        assertEquals(Long.valueOf(2000000L), preferences.getMonthlyBudget("2026-12"));
+        assertNull(preferences.getMonthlyBudget("2026-13"));
+        assertNull(preferences.getMonthlyBudget((String) null));
+    }
+
+    @Test
+    public void returnsFalseAndKeepsPriorBudgetWhenCommitFails() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+        assertTrue(preferences.setMonthlyBudget("2026-12", 1000000L));
+
+        storage.commitResult = false;
+        assertFalse(preferences.setMonthlyBudget("2026-12", 2500000L));
+        assertEquals(Long.valueOf(1000000L), preferences.getMonthlyBudget("2026-12"));
     }
 
     private static final class FakeSharedPreferences implements SharedPreferences {

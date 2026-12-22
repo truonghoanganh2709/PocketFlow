@@ -60,6 +60,10 @@ public final class FinanceCalculator {
         return filtered;
     }
 
+    public static Long calculateRemainingBudget(Long monthlyBudget, long currentMonthExpense) {
+        return monthlyBudget == null ? null : Long.valueOf(monthlyBudget - currentMonthExpense);
+    }
+
     /** Immutable values calculated for one calendar month. */
     public static final class MonthlySummary {
         private final long incomeTotal;
