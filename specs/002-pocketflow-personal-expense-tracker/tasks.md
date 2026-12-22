@@ -1,4 +1,4 @@
-﻿# Tasks: PocketFlow – Personal Expense Tracker
+# Tasks: PocketFlow – Personal Expense Tracker
 
 **Input**: Design documents from specs/002-pocketflow-personal-expense-tracker/
 
@@ -14,9 +14,9 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 **Purpose**: Align the existing Android module and shared visual/language resources with the implementation plan.
 
-- [ ] T001 Verify Java 11 and the required AppCompat, Material Components, RecyclerView, and ConstraintLayout dependencies in app/build.gradle.kts and gradle/libs.versions.toml; add only missing dependencies using the version catalog.
-- [ ] T002 [P] Replace starter app text and define Vietnamese shared strings, palette colors, and app theme in app/src/main/res/values/strings.xml, app/src/main/res/values/colors.xml, and app/src/main/res/values/themes.xml.
-- [ ] T003 Register DashboardActivity, AddEditTransactionActivity, and TransactionHistoryActivity and make DashboardActivity the launcher in app/src/main/AndroidManifest.xml.
+- [x] T001 Verify Java 11 and the required AppCompat, Material Components, RecyclerView, and ConstraintLayout dependencies in app/build.gradle.kts and gradle/libs.versions.toml; add only missing dependencies using the version catalog.
+- [x] T002 [P] Replace starter app text and define Vietnamese shared strings, palette colors, and app theme in app/src/main/res/values/strings.xml, app/src/main/res/values/colors.xml, and app/src/main/res/values/themes.xml.
+- [x] T003 Register DashboardActivity, AddEditTransactionActivity, and TransactionHistoryActivity and make DashboardActivity the launcher in app/src/main/AndroidManifest.xml.
 
 ---
 
@@ -24,8 +24,8 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 **Purpose**: Establish shared package and activity conventions before story implementation.
 
-- [ ] T004 Create the minimal launcher DashboardActivity shell and its initial layout in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java and app/src/main/res/layout/activity_dashboard.xml so the app has a valid entry point for the first story.
-- [ ] T005 Add shared Vietnamese navigation, save, cancel, confirmation, empty-state, and storage-error string resources in app/src/main/res/values/strings.xml.
+- [x] T004 Create the minimal launcher DashboardActivity shell and its initial layout in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java and app/src/main/res/layout/activity_dashboard.xml so the app has a valid entry point for the first story.
+- [x] T005 Add shared Vietnamese navigation, save, cancel, confirmation, empty-state, and storage-error string resources in app/src/main/res/values/strings.xml.
 
 **Checkpoint**: Module dependencies, manifest entry points, and shared resources are ready for story work.
 
@@ -39,18 +39,18 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 ### Verification tasks
 
-- [ ] T006 [P] [US1] Add unit checks for required fields, positive amounts, valid type/category pairs, and rejection of future dates in app/src/test/java/com/example/pocketflow/business/TransactionValidatorTest.java.
-- [ ] T007 [P] [US1] Add SQLite CRUD and persistence checks for valid records and failed-write behavior in app/src/androidTest/java/com/example/pocketflow/database/TransactionDatabaseHelperTest.java.
+- [x] T006 [P] [US1] Add unit checks for required fields, positive amounts, valid type/category pairs, and rejection of future dates in app/src/test/java/com/example/pocketflow/business/TransactionValidatorTest.java.
+- [x] T007 [P] [US1] Add SQLite CRUD and persistence checks for valid records and failed-write behavior in app/src/androidTest/java/com/example/pocketflow/database/TransactionDatabaseHelperTest.java.
 
 ### Implementation tasks
 
-- [ ] T008 [US1] Create the Transaction model with fields defined by data-model.md: Transaction.id, Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/model/Transaction.java.
-- [ ] T009 [US1] Create the six-column transactions table and implement SQLiteOpenHelper create/read/update/delete operations using data-model.md definitions for Transaction.id, Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/database/TransactionDatabaseHelper.java.
-- [ ] T010 [US1] Implement form validation, transaction type/category options, and future-date rejection per data-model.md Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/business/TransactionValidator.java.
-- [ ] T011 [US1] Build the Vietnamese add/edit XML form with description, amount, type, dependent category choices, date control, save, cancel, and delete action in app/src/main/res/layout/activity_add_edit_transaction.xml.
-- [ ] T012 [US1] Implement AddEditTransactionActivity to load an existing ID or create a new transaction, use DatePickerDialog, validate before writes, display Vietnamese database errors, and return a success result in app/src/main/java/com/example/pocketflow/activity/AddEditTransactionActivity.java.
-- [ ] T013 [US1] Add a localized delete confirmation dialog flow to AddEditTransactionActivity; cancellation must not call database deletion and confirmation must report success only after deletion succeeds in app/src/main/java/com/example/pocketflow/activity/AddEditTransactionActivity.java.
-- [ ] T014 [US1] Add transaction creation and editing navigation from the dashboard using explicit Intent extras/results in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
+- [x] T008 [US1] Create the Transaction model with fields defined by data-model.md: Transaction.id, Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/model/Transaction.java.
+- [x] T009 [US1] Create the six-column transactions table and implement SQLiteOpenHelper create/read/update/delete operations using data-model.md definitions for Transaction.id, Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/database/TransactionDatabaseHelper.java.
+- [x] T010 [US1] Implement form validation, transaction type/category options, and future-date rejection per data-model.md Transaction.description, Transaction.amount, Transaction.type, Transaction.category, and Transaction.date in app/src/main/java/com/example/pocketflow/business/TransactionValidator.java.
+- [x] T011 [US1] Build the Vietnamese add/edit XML form with description, amount, type, dependent category choices, date control, save, cancel, and delete action in app/src/main/res/layout/activity_add_edit_transaction.xml.
+- [x] T012 [US1] Implement AddEditTransactionActivity to load an existing ID or create a new transaction, use DatePickerDialog, validate before writes, display Vietnamese database errors, and return a success result in app/src/main/java/com/example/pocketflow/activity/AddEditTransactionActivity.java.
+- [x] T013 [US1] Add a localized delete confirmation dialog flow to AddEditTransactionActivity; cancellation must not call database deletion and confirmation must report success only after deletion succeeds in app/src/main/java/com/example/pocketflow/activity/AddEditTransactionActivity.java.
+- [x] T014 [US1] Add transaction creation and editing navigation from the dashboard using explicit Intent extras/results in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
 
 **Checkpoint**: Transaction CRUD and validation work independently of dashboard summaries and history filters.
 
@@ -64,15 +64,15 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 ### Verification tasks
 
-- [ ] T015 [P] [US2] Add unit checks for current-month income, expenses, balance, largest expense, category sums, empty data, and month-boundary behavior in app/src/test/java/com/example/pocketflow/business/FinanceCalculatorTest.java.
+- [x] T015 [P] [US2] Add unit checks for current-month income, expenses, balance, largest expense, category sums, empty data, and month-boundary behavior in app/src/test/java/com/example/pocketflow/business/FinanceCalculatorTest.java.
 
 ### Implementation tasks
 
-- [ ] T016 [US2] Implement testable current-month finance calculations and newest-date ordering over an ArrayList of Transaction objects in app/src/main/java/com/example/pocketflow/business/FinanceCalculator.java.
-- [ ] T017 [US2] Build a responsive Vietnamese dashboard layout for month totals, balance, largest expense, category breakdown, recent transactions, and empty/unset states in app/src/main/res/layout/activity_dashboard.xml.
-- [ ] T018 [US2] Implement DashboardActivity data loading and rendering through the database and FinanceCalculator, format money using Vietnamese VND conventions, and refresh after returning from transaction entry/edit in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
-- [ ] T019 [US2] Add a RecyclerView row layout showing transaction description, amount, type/category, and date for dashboard recent records in app/src/main/res/layout/item_transaction.xml.
-- [ ] T020 [US2] Add responsive spacing, readable type distinction, and empty-state presentation for narrow/wide widths and portrait/landscape in app/src/main/res/values/dimens.xml and app/src/main/res/layout/activity_dashboard.xml.
+- [x] T016 [US2] Implement testable current-month finance calculations and newest-date ordering over an ArrayList of Transaction objects in app/src/main/java/com/example/pocketflow/business/FinanceCalculator.java.
+- [x] T017 [US2] Build a responsive Vietnamese dashboard layout for month totals, balance, largest expense, category breakdown, recent transactions, and empty/unset states in app/src/main/res/layout/activity_dashboard.xml.
+- [x] T018 [US2] Implement DashboardActivity data loading and rendering through the database and FinanceCalculator, format money using Vietnamese VND conventions, and refresh after returning from transaction entry/edit in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
+- [x] T019 [US2] Add a RecyclerView row layout showing transaction description, amount, type/category, and date for dashboard recent records in app/src/main/res/layout/item_transaction.xml.
+- [x] T020 [US2] Add responsive spacing, readable type distinction, and empty-state presentation for narrow/wide widths and portrait/landscape in app/src/main/res/values/dimens.xml and app/src/main/res/layout/activity_dashboard.xml.
 
 **Checkpoint**: Dashboard summaries match expected current-month values without budget configuration.
 
@@ -134,72 +134,80 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 ---
 
-## Dependencies and Execution Order
+## Roadmap and Dependencies
 
-### Phase dependencies
+Dependencies are explicit task IDs. `None` means only the completed T001-T037 baseline is required. No task may start before its listed dependencies pass.
 
-- Setup (Phase 1) has no story dependencies.
-- Foundational (Phase 2) depends on Setup and blocks all story work.
-- US1 (Phase 3) depends on shared resources and manifest setup.
-- US2 (Phase 4) depends on US1 transaction model, database reads, and dashboard entry point.
-- US3 (Phase 5) depends on US1 transaction persistence and edit flow.
-- US4 (Phase 6) depends on US2 dashboard and the shared preference class introduced in US3; it can begin after those prerequisites.
-- Polish (Phase 7) depends on all four stories.
+## Phase 8: Foundation and sequential database migrations
+- [ ] T038 [FND] Document v1 schema, non-destructive migration rules, rollback, and backup guidance in plan.md. Dependencies: none.
+- [ ] T039 [FND] Refactor transaction CRUD and query ownership into TransactionRepository; restrict TransactionDatabaseHelper to SQLite lifecycle, schema/version, migrations, and database access needed by the repository. Update AddEditTransactionActivity, DashboardActivity, and TransactionHistoryActivity to use the repository, and add repository CRUD regression coverage without changing behavior or schema. Dependencies: none.
+- [ ] T040 [FND] Implement the first concrete, additive SQLite migration for savings goals and goal movements in TransactionDatabaseHelper; add no CRUD/business logic and preserve the v1 transaction table and rows. Dependencies: T038, T039.
+- [ ] T041 [FND] Integration-test the implemented T040 migration using a version-1 fixture with multiple transactions; assert every field, ID, row count, new schema constraints, and TransactionRepository access/CRUD behavior after upgrade, then induce a migration failure and assert transactional rollback leaves the old schema/data usable. Dependencies: T040.
+- [ ] T042 [FND] Implement the next additive SQLite migration for recurring schedules and occurrences in TransactionDatabaseHelper; preserve transactions and savings-goal data and add no CRUD/business logic. Dependencies: T041.
+- [ ] T043 [FND] Integration-test the implemented T042 migration from the prior supported schema; assert recurring constraints, preservation of transaction and goal rows, and induced-failure transactional rollback. Dependencies: T042.
 
-### User story dependencies
+## Phase 9: US5 Analytics
+- [ ] T044 [US5] Test inclusive date-range filters, boundaries, reversed ranges, and empty ranges in AnalyticsCalculatorTest. Dependencies: none.
+- [ ] T045 [US5] Test transaction-type filtering and income/expense result correctness in AnalyticsCalculatorTest. Dependencies: T044.
+- [ ] T046 [US5] Test combined date-range and transaction-type filters in AnalyticsCalculatorTest. Dependencies: T044, T045.
+- [ ] T047 [US5] Test daily/weekly/monthly chart bucket data and zero-value buckets in AnalyticsCalculatorTest. Dependencies: T044.
+- [ ] T048 [US5] Test no-data chart and analytics empty states in AnalyticsCalculatorTest. Dependencies: T047.
+- [ ] T049 [US5] Test current-versus-previous period totals and percentage behavior at zero prior value in AnalyticsCalculatorTest. Dependencies: T044.
+- [ ] T050 [US5] Define analytics filter/result models and implement date/type transaction queries through TransactionRepository, reusing its transaction data-access boundary. Dependencies: T039, T044.
+- [ ] T051 [US5] Implement AnalyticsService calculations, category ranking, chart series, and comparison. Dependencies: T045, T046, T047, T049, T050.
+- [ ] T052 [US5] Implement AnalyticsActivity and accessible Vietnamese analytics layout, loading/error/empty states, chart descriptions and legends. Dependencies: T048, T051.
 
-- **US1**: Starts after Phase 2; establishes transaction CRUD used by the later stories.
-- **US2**: Follows US1 because the dashboard reads persisted transactions.
-- **US3**: Follows US1 because history filters and row editing operate on persisted transactions; it can proceed in parallel with US2 once US1 is complete, except shared DashboardActivity integration task T027 should wait for US2’s DashboardActivity implementation.
-- **US4**: Follows US2 and US3 because it extends DashboardActivity and FinancePreferences.
+## Phase 10: US6 Expanded Budget (SharedPreferences only)
+- [ ] T053 [US6] Test preference keys, total/category scope, month isolation, unset/zero and historical preference retention. Dependencies: none.
+- [ ] T054 [US6] Test total/category spent, remaining, configurable threshold, 80% warning, 100% exceeded warning, and zero-limit behavior. Dependencies: T053.
+- [ ] T055 [US6] Extend FinancePreferences CRUD for month-specific total/category budgets; SharedPreferences is sole authority. Dependencies: T053.
+- [ ] T056 [US6] Implement BudgetService validation, expense matching, remaining and warning calculations. Dependencies: T054, T055, T050.
+- [ ] T057 [US6] Implement BudgetActivity create/edit/delete coordination and Vietnamese layout. Dependencies: T056.
 
-### Parallel opportunities
+## Phase 11: US7 Savings Goals
+- [ ] T058 [US7] Test optional target date and goal input validation. Dependencies: none.
+- [ ] T059 [US7] Implement SavingsGoalRepository CRUD and GoalMovement persistence/history queries using schema from T040 and the repository/database boundary from T039. Dependencies: T039, T041.
+- [ ] T060 [US7] Test contributions, withdrawals, rejected over-withdrawal and contribution-history ordering. Dependencies: T059.
+- [ ] T061 [US7] Test pause/resume/complete lifecycle and completed/paused action rules. Dependencies: T059.
+- [ ] T062 [US7] Test progress calculations and reached/exceeded target cases. Dependencies: T059.
+- [ ] T063 [US7] Implement SavingsGoalService validation, movement rules, lifecycle and progress. Dependencies: T060, T061, T062.
+- [ ] T064 [US7] Implement SavingsGoalsActivity coordination and Vietnamese goal/movement layouts. Dependencies: T058, T059, T063.
 
-- Setup T001, T002, and T003 touch separate files and can proceed in parallel; T005 waits for T002 because both update strings.xml.
-- In US1, T006 and T007 can be written in parallel; model/database work is sequential, while layout T011 can proceed alongside validator T010 after initial field definitions are agreed.
-- In US2, T015 can be written alongside dashboard layout T017; the calculator T016 precedes Activity integration T018.
-- In US3, T021 and T022 can proceed in parallel; row binding T025 is separate from the screen layout T024.
-- In US4, T028 and T029 can be prepared in parallel; preference implementation T030 precedes dashboard integration T032.
-- US2 and US3 can proceed in parallel after US1, with T027 waiting for both the history editing path and dashboard implementation.
+## Phase 12: US8 Recurring Transactions
+- [ ] T065 [US8] Test frequency validation for daily/weekly/monthly/yearly schedules. Dependencies: none.
+- [ ] T066 [US8] Test start/end date validation and next-due/month-end rules. Dependencies: T065.
+- [ ] T067 [US8] Implement RecurringRepository CRUD and unique occurrence persistence using schema from T042 and the repository/database boundary from T039. Dependencies: T039, T043.
+- [ ] T068 [US8] Test pause/resume/delete and duplicate occurrence prevention. Dependencies: T067.
+- [ ] T069 [US8] Test idempotency, explicit confirmation, atomic transaction creation, and no automatic future-dated transactions. Dependencies: T067.
+- [ ] T070 [US8] Implement RecurrenceService validation, due calculation, confirmation and schedule advancement. Dependencies: T066, T068, T069, T067.
+- [ ] T071 [US8] Implement permission-aware local ReminderScheduler. Dependencies: T070.
+- [ ] T072 [US8] Implement RecurringTransactionsActivity and Vietnamese schedule/upcoming/due/confirmation layouts. Dependencies: T070, T071.
 
-## Parallel Examples
+## Phase 13: US9 Dashboard Integration
+- [ ] T073 [US9] Implement dashboard read service combining transaction, analytics, preference budget, goal, and recurring repositories/services. Dependencies: T051, T056, T063, T070.
+- [ ] T074 [US9] Integrate dashboard read service and loading/error/empty states in DashboardActivity. Dependencies: T073.
+- [ ] T075 [US9] Implement navigation among dashboard, history, analytics, budget, goals and recurring screens. Dependencies: T052, T057, T064, T072, T074.
 
-### User Story 1
+## Phase 14: Functional and integration tests
+- [ ] T076 [US5] Test AnalyticsActivity date range, type, combined filters, chart rendering and empty state. Dependencies: T052.
+- [ ] T077 [US7] Test goal screen optional date, contribution/withdrawal, ordered history, lifecycle and progress. Dependencies: T064.
+- [ ] T078 [US8] Test recurring screen validation, lifecycle, explicit confirmation and prevention of duplicate/future actual transactions. Dependencies: T072.
+- [ ] T079 [US9] Test dashboard transaction and analytics integration. Dependencies: T074, T076.
+- [ ] T080 [US9] Test dashboard budget integration and empty/error states. Dependencies: T074, T057.
+- [ ] T081 [US9] Test dashboard goal/recurring integration, navigation and refresh. Dependencies: T074, T075, T077, T078.
 
-- Start T006 (TransactionValidatorTest.java) and T007 (TransactionDatabaseHelperTest.java) independently.
-- After shared field definitions are agreed, T011 (activity_add_edit_transaction.xml) can be built in parallel with T010 (TransactionValidator.java).
+## Phase 15: UI/UX redesign
+- [ ] T082 [US9] Define and audit shared XML design tokens for Light Mode surfaces, coral/pink brand accent, deep navy typography, semantic green/red/amber financial states, spacing, type hierarchy, restrained card shapes/elevation, chart readability, navigation, touch targets, contrast, and interaction states; confirm original branding without Monzo assets. Dependencies: T076, T077, T078, T079, T080, T081.
+- [ ] T083 [US9] Apply the shared design system consistently to Dashboard, Analytics, Budget, Savings Goals, Recurring, Transaction History, and transaction entry/edit screens; preserve Java-bound IDs, Vietnamese copy, VND readability, responsive layouts, and all interactions. Dependencies: T082.
 
-### User Story 2
+## Phase 16: Final acceptance
+- [ ] T084 Run final full-app acceptance across every screen and flow, navigation, Vietnamese/VND, offline behavior, persistence/process reopen, screen recreation, migration/legacy data preservation, all unit/integration suites, Light Mode visual consistency, accessibility/responsive checks, and assembleDebug; record in quickstart.md. Dependencies: T083.
 
-- Start T015 (FinanceCalculatorTest.java) and T017 (activity_dashboard.xml) in parallel.
-- T016 (FinanceCalculator.java) can proceed after the calculation cases in T015 are defined.
+### Dependency graph
 
-### User Story 3
-
-- Start T021 (FinancePreferencesTest.java) and T022 (TransactionHistoryActivityTest.java) in parallel after US1.
-- T024 (activity_transaction_history.xml) and T025 (TransactionAdapter.java) can proceed in parallel.
-
-### User Story 4
-
-- Prepare T028 and T029 in parallel; complete T030 before T032.
-
-## Implementation Strategy
-
-### MVP first
-
-1. Complete Setup and Foundational phases.
-2. Complete US1 transaction creation, editing, deletion, validation, and SQLite persistence.
-3. Stop at the US1 checkpoint and verify CRUD, invalid-input rejection, deletion confirmation, and restart persistence before continuing.
-
-### Incremental delivery
-
-1. Add US2 dashboard summaries and verify calculations independently.
-2. Add US3 history ordering/filtering and retained filter selection.
-3. Add US4 month-specific budgets and dashboard remaining amount.
-4. Complete cross-cutting layout, localization, offline, and recreation checks.
-
-### Test policy
-
-The constitution requires tests for transaction CRUD, derived calculations, filters/preferences, invalid-input rejection, persistence, and Activity recreation. Implement test tasks in their story phase and run the relevant build/tests before reporting that phase complete, as required by the constitution.
-
-
+Migration: T038 (plan) and T039 (transaction repository boundary) -> T040 (goal schema implementation) -> T041 (goal migration integration test) -> T042 (recurring schema implementation) -> T043 (recurring migration integration test). No budget migration exists.
+Analytics: T044 -> T045 -> T046; T044 -> T047 -> T048; T044 -> T049; {T039,T044} -> T050; {T045,T046,T047,T049,T050} -> T051 -> T052 -> T076.
+Budget: T053 -> T054 and T055; {T054,T055,T050} -> T056 -> T057.
+Goals: T040 -> T041; {T039,T041} -> T059 -> T060/T061/T062 -> T063 -> T064 -> T077.
+Recurring: T042 -> T043; {T039,T043} -> T067 -> T068/T069; T065 -> T066; {T066,T067,T068,T069} -> T070 -> T071 -> T072 -> T078.
+Dashboard: {T051,T056,T063,T070} -> T073 -> T074; {T052,T057,T064,T072,T074} -> T075; {T074,T076} -> T079; {T074,T057} -> T080; {T074,T075,T077,T078} -> T081; {T076,T077,T078,T079,T080,T081} -> T082 -> T083 -> T084.
