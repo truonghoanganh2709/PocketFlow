@@ -3,6 +3,7 @@ package com.example.pocketflow.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.LayoutInflater;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
@@ -101,10 +102,11 @@ public class DashboardActivity extends AppCompatActivity {
                     localizedCategory(entry.getKey()), money.format(entry.getValue())));
             row.setTextColor(getColor(R.color.navy));
             row.setTextSize(15);
-            row.setPadding(dp(16), dp(14), dp(16), dp(14));
+            int rowPadding = getResources().getDimensionPixelSize(R.dimen.dashboard_row_padding);
+            row.setPadding(rowPadding, rowPadding, rowPadding, rowPadding);
             row.setBackground(ContextCompat.getDrawable(this, R.drawable.bg_transaction_card));
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-            params.bottomMargin = dp(8);
+            params.bottomMargin = getResources().getDimensionPixelSize(R.dimen.dashboard_row_gap);
             categoryList.addView(row, params);
         }
     }
@@ -117,37 +119,18 @@ public class DashboardActivity extends AppCompatActivity {
         int count = Math.min(5, transactions.size());
         for (int i = 0; i < count; i++) {
             Transaction transaction = transactions.get(i);
-            LinearLayout card = new LinearLayout(this);
-            card.setOrientation(LinearLayout.VERTICAL);
-            card.setPadding(dp(16), dp(14), dp(16), dp(14));
-            card.setBackground(ContextCompat.getDrawable(this, R.drawable.bg_transaction_card));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-            params.bottomMargin = dp(10);
-            card.setLayoutParams(params);
-
-            TextView description = new TextView(this);
-            description.setText(transaction.getDescription());
-            description.setTextColor(getColor(R.color.navy));
-            description.setTextSize(16);
-            description.setTypeface(null, 1);
-
-            TextView detail = new TextView(this);
-            detail.setText(getString(R.string.transaction_summary_detail,
-                    localizedCategory(transaction.getCategory()), transaction.getDate()));
-            detail.setTextColor(getColor(R.color.muted));
-            detail.setTextSize(13);
-            detail.setPadding(0, dp(4), 0, dp(6));
-
-            TextView amount = new TextView(this);
+            View card = LayoutInflater.from(this).inflate(R.layout.item_transaction, transactionList, false);
             boolean isIncome = "INCOME".equals(transaction.getType());
+            TextView description = card.findViewById(R.id.transactionDescription);
+            TextView typeCategory = card.findViewById(R.id.transactionTypeCategory);
+            TextView date = card.findViewById(R.id.transactionDate);
+            TextView amount = card.findViewById(R.id.transactionAmount);
+            description.setText(transaction.getDescription());
+            typeCategory.setText(getString(R.string.transaction_type_category,
+                    getString(isIncome ? R.string.income : R.string.expense), localizedCategory(transaction.getCategory())));
+            date.setText(transaction.getDate());
             amount.setText((isIncome ? "+ " : "− ") + money.format(transaction.getAmount()));
             amount.setTextColor(getColor(isIncome ? R.color.emerald : R.color.navy));
-            amount.setTextSize(15);
-            amount.setTypeface(null, 1);
-
-            card.addView(description);
-            card.addView(detail);
-            card.addView(amount);
             card.setOnClickListener(v -> openTransactionEditor(transaction.getId()));
             transactionList.addView(card);
         }
@@ -174,10 +157,6 @@ public class DashboardActivity extends AppCompatActivity {
         Intent intent = new Intent(this, AddEditTransactionActivity.class);
         if (transactionId >= 0) intent.putExtra(AddEditTransactionActivity.EXTRA_TRANSACTION_ID, transactionId);
         transactionEditor.launch(intent);
-    }
-
-    private int dp(int value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     @Override protected void onDestroy() {
