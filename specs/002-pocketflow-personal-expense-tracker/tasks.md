@@ -71,7 +71,7 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 - [x] T016 [US2] Implement testable current-month finance calculations and newest-date ordering over an ArrayList of Transaction objects in app/src/main/java/com/example/pocketflow/business/FinanceCalculator.java.
 - [x] T017 [US2] Build a responsive Vietnamese dashboard layout for month totals, balance, largest expense, category breakdown, recent transactions, and empty/unset states in app/src/main/res/layout/activity_dashboard.xml.
 - [x] T018 [US2] Implement DashboardActivity data loading and rendering through the database and FinanceCalculator, format money using Vietnamese VND conventions, and refresh after returning from transaction entry/edit in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
-- [ ] T019 [US2] Add a RecyclerView row layout showing transaction description, amount, type/category, and date for dashboard recent records in app/src/main/res/layout/item_transaction.xml.
+- [x] T019 [US2] Add a RecyclerView row layout showing transaction description, amount, type/category, and date for dashboard recent records in app/src/main/res/layout/item_transaction.xml.
 - [ ] T020 [US2] Add responsive spacing, readable type distinction, and empty-state presentation for narrow/wide widths and portrait/landscape in app/src/main/res/values/dimens.xml and app/src/main/res/layout/activity_dashboard.xml.
 
 **Checkpoint**: Dashboard summaries match expected current-month values without budget configuration.
