@@ -1,6 +1,17 @@
 <resources>
     <string name="app_name">PocketFlow</string>
     <string name="dashboard_title">Giao dịch</string>
+    <string name="current_month">Tháng này</string>
+    <string name="month_income">Tổng thu</string>
+    <string name="month_expense">Tổng chi</string>
+    <string name="month_balance">Số dư tháng này</string>
+    <string name="zero_amount">0 ₫</string>
+    <string name="largest_expense_title">Khoản chi lớn nhất</string>
+    <string name="no_expenses_this_month">Chưa có khoản chi trong tháng này</string>
+    <string name="category_breakdown_title">Chi tiêu theo danh mục</string>
+    <string name="no_category_spending">Chưa có chi tiêu theo danh mục</string>
+    <string name="recent_transactions_title">Giao dịch gần đây</string>
+    <string name="no_transactions_yet">Chưa có giao dịch nào</string>
     <string name="history_title">Lịch sử giao dịch</string>
     <string name="transactions_subtitle">Theo dõi thu nhập và chi tiêu của bạn</string>
     <string name="transactions_empty">Chưa có giao dịch nào.\nThêm giao dịch đầu tiên để bắt đầu.</string>
