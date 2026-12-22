@@ -114,4 +114,12 @@ public class FinanceCalculatorTest {
         assertEquals(3, fallbackNull.size());
         assertEquals(3, fallbackUnknown.size());
     }
+
+    @Test public void calculateRemainingBudgetHandlesUnsetPositiveZeroAndOverBudget() {
+        assertNull(FinanceCalculator.calculateRemainingBudget(null, 150000L));
+        assertEquals(Long.valueOf(350000L), FinanceCalculator.calculateRemainingBudget(500000L, 150000L));
+        assertEquals(Long.valueOf(0L), FinanceCalculator.calculateRemainingBudget(500000L, 500000L));
+        assertEquals(Long.valueOf(-200000L), FinanceCalculator.calculateRemainingBudget(500000L, 700000L));
+        assertEquals(Long.valueOf(-50000L), FinanceCalculator.calculateRemainingBudget(0L, 50000L));
+    }
 }

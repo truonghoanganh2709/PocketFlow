@@ -6,4 +6,5 @@
     <color name="light_gray">#FFF4F6F8</color>
     <color name="muted">#FF667085</color>
     <color name="border">#FFE1E7EC</color>
+    <color name="danger">#FFD92D20</color>
 </resources>

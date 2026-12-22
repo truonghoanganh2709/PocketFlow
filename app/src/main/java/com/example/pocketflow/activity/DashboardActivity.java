@@ -4,8 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.LayoutInflater;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,6 +16,7 @@ import com.example.pocketflow.R;
 import com.example.pocketflow.business.FinanceCalculator;
 import com.example.pocketflow.database.TransactionDatabaseHelper;
 import com.example.pocketflow.model.Transaction;
+import com.example.pocketflow.preferences.FinancePreferences;
 import java.text.NumberFormat;
 import java.time.YearMonth;
 import java.util.ArrayList;
@@ -21,15 +24,24 @@ import java.util.Locale;
 import java.util.Map;
 
 public class DashboardActivity extends AppCompatActivity {
+    public static final String EXTRA_CURRENT_MONTH = "current_month";
+
     private TransactionDatabaseHelper database;
+    private FinancePreferences preferences;
     private LinearLayout transactionList;
     private LinearLayout categoryList;
+    private TextView monthLabel;
     private TextView transactionEmpty;
     private TextView categoryEmpty;
     private TextView largestExpense;
     private TextView incomeTotal;
     private TextView expenseTotal;
     private TextView balanceTotal;
+    private TextView budgetAmountText;
+    private TextView remainingBudgetText;
+    private TextView budgetStatusText;
+    private EditText budgetInput;
+    private TextView budgetErrorText;
     private ActivityResultLauncher<Intent> transactionEditor;
     private ActivityResultLauncher<Intent> historyLauncher;
 
@@ -37,6 +49,8 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(state);
         setContentView(R.layout.activity_dashboard);
         database = new TransactionDatabaseHelper(this);
+        preferences = new FinancePreferences(this);
+        monthLabel = findViewById(R.id.monthLabel);
         transactionList = findViewById(R.id.transactionList);
         transactionEmpty = findViewById(R.id.emptyText);
         categoryList = findViewById(R.id.categoryBreakdownList);
@@ -45,6 +59,11 @@ public class DashboardActivity extends AppCompatActivity {
         incomeTotal = findViewById(R.id.incomeTotal);
         expenseTotal = findViewById(R.id.expenseTotal);
         balanceTotal = findViewById(R.id.balanceTotal);
+        budgetAmountText = findViewById(R.id.budgetAmountText);
+        remainingBudgetText = findViewById(R.id.remainingBudgetText);
+        budgetStatusText = findViewById(R.id.budgetStatusText);
+        budgetInput = findViewById(R.id.budgetInput);
+        budgetErrorText = findViewById(R.id.budgetErrorText);
 
         transactionEditor = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             if (result.getResultCode() == RESULT_OK) renderDashboard();
@@ -55,6 +74,7 @@ public class DashboardActivity extends AppCompatActivity {
         findViewById(R.id.addButton).setOnClickListener(v -> openTransactionEditor(-1));
         findViewById(R.id.historyButton).setOnClickListener(v ->
                 historyLauncher.launch(new Intent(this, TransactionHistoryActivity.class)));
+        findViewById(R.id.saveBudgetButton).setOnClickListener(v -> saveCurrentMonthBudget());
     }
 
     @Override protected void onResume() {
@@ -62,20 +82,36 @@ public class DashboardActivity extends AppCompatActivity {
         renderDashboard();
     }
 
+    private YearMonth resolveCurrentMonth() {
+        Intent intent = getIntent();
+        if (intent != null) {
+            String extra = intent.getStringExtra(EXTRA_CURRENT_MONTH);
+            if (FinancePreferences.isValidMonthKey(extra)) {
+                return YearMonth.parse(extra);
+            }
+        }
+        return YearMonth.now();
+    }
+
     private void renderDashboard() {
+        YearMonth currentMonth = resolveCurrentMonth();
+        monthLabel.setText(getString(R.string.month_label_format,
+                currentMonth.getMonthValue(), currentMonth.getYear()));
+        NumberFormat money = NumberFormat.getCurrencyInstance(new Locale("vi", "VN"));
+        money.setMaximumFractionDigits(0);
         try {
             ArrayList<Transaction> transactions = database.getAll();
-            FinanceCalculator.MonthlySummary summary = FinanceCalculator.summarize(transactions, YearMonth.now());
-            NumberFormat money = NumberFormat.getCurrencyInstance(new Locale("vi", "VN"));
-            money.setMaximumFractionDigits(0);
+            FinanceCalculator.MonthlySummary summary = FinanceCalculator.summarize(transactions, currentMonth);
 
             incomeTotal.setText(money.format(summary.getIncomeTotal()));
             expenseTotal.setText(money.format(summary.getExpenseTotal()));
             balanceTotal.setText(money.format(summary.getBalance()));
+            renderBudget(currentMonth, summary.getExpenseTotal(), money);
             renderLargestExpense(summary.getLargestExpense(), money);
             renderCategories(summary.getExpenseTotalsByCategory(), money);
             renderRecentTransactions(FinanceCalculator.newestFirst(transactions), money);
         } catch (RuntimeException exception) {
+            renderBudgetStorageState(currentMonth, money);
             transactionList.removeAllViews();
             transactionList.setVisibility(View.GONE);
             transactionEmpty.setText(R.string.storage_error);
@@ -86,6 +122,76 @@ public class DashboardActivity extends AppCompatActivity {
             categoryEmpty.setVisibility(View.VISIBLE);
             largestExpense.setText(R.string.storage_error);
         }
+    }
+
+    private void renderBudget(YearMonth currentMonth, long currentMonthExpense, NumberFormat money) {
+        Long budget = preferences.getMonthlyBudget(currentMonth);
+        if (budget == null) {
+            budgetAmountText.setText(R.string.budget_unset);
+            budgetAmountText.setTextColor(getColor(R.color.muted));
+            remainingBudgetText.setText(R.string.budget_remaining_unset);
+            remainingBudgetText.setTextColor(getColor(R.color.muted));
+            budgetStatusText.setVisibility(View.GONE);
+            return;
+        }
+        budgetAmountText.setText(money.format(budget));
+        budgetAmountText.setTextColor(getColor(R.color.navy));
+        long remaining = FinanceCalculator.calculateRemainingBudget(budget, currentMonthExpense);
+        remainingBudgetText.setText(money.format(remaining));
+        if (remaining < 0) {
+            remainingBudgetText.setTextColor(getColor(R.color.danger));
+            budgetStatusText.setVisibility(View.VISIBLE);
+        } else {
+            remainingBudgetText.setTextColor(getColor(R.color.emerald));
+            budgetStatusText.setVisibility(View.GONE);
+        }
+    }
+
+    private void renderBudgetStorageState(YearMonth currentMonth, NumberFormat money) {
+        Long budget = preferences.getMonthlyBudget(currentMonth);
+        if (budget == null) {
+            budgetAmountText.setText(R.string.budget_unset);
+            budgetAmountText.setTextColor(getColor(R.color.muted));
+        } else {
+            budgetAmountText.setText(money.format(budget));
+            budgetAmountText.setTextColor(getColor(R.color.navy));
+        }
+        remainingBudgetText.setText(R.string.storage_error);
+        remainingBudgetText.setTextColor(getColor(R.color.danger));
+        budgetStatusText.setVisibility(View.GONE);
+    }
+
+    private void saveCurrentMonthBudget() {
+        String raw = budgetInput.getText().toString().trim();
+        if (raw.isEmpty()) {
+            showBudgetError(R.string.budget_error_empty);
+            return;
+        }
+        long amount;
+        try {
+            amount = Long.parseLong(raw);
+        } catch (NumberFormatException exception) {
+            showBudgetError(R.string.budget_error_invalid);
+            return;
+        }
+        if (amount < 0) {
+            showBudgetError(R.string.budget_error_negative);
+            return;
+        }
+        if (!preferences.setMonthlyBudget(resolveCurrentMonth(), amount)) {
+            showBudgetError(R.string.storage_error);
+            Toast.makeText(this, R.string.storage_error, Toast.LENGTH_LONG).show();
+            return;
+        }
+        budgetErrorText.setVisibility(View.GONE);
+        budgetInput.setText("");
+        Toast.makeText(this, R.string.budget_saved, Toast.LENGTH_SHORT).show();
+        renderDashboard();
+    }
+
+    private void showBudgetError(int messageResId) {
+        budgetErrorText.setText(messageResId);
+        budgetErrorText.setVisibility(View.VISIBLE);
     }
 
     private void renderLargestExpense(Transaction transaction, NumberFormat money) {

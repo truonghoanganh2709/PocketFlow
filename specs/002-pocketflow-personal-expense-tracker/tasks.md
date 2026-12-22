@@ -109,15 +109,15 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 ### Verification tasks
 
-- [ ] T028 [P] [US4] Add checks for non-negative budget validation, distinct unset/zero values, month-key isolation, and month-specific reads/writes in app/src/test/java/com/example/pocketflow/preferences/FinancePreferencesTest.java.
-- [ ] T029 [P] [US4] Add dashboard checks for current-month budget display, remaining-budget math, and negative over-budget values in app/src/androidTest/java/com/example/pocketflow/activity/DashboardBudgetTest.java.
+- [x] T028 [P] [US4] Add checks for non-negative budget validation, distinct unset/zero values, month-key isolation, and month-specific reads/writes in app/src/test/java/com/example/pocketflow/preferences/FinancePreferencesTest.java.
+- [x] T029 [P] [US4] Add dashboard checks for current-month budget display, remaining-budget math, and negative over-budget values in app/src/androidTest/java/com/example/pocketflow/activity/DashboardBudgetTest.java.
 
 ### Implementation tasks
 
-- [ ] T030 [US4] Extend FinancePreferences with per-month budget access using data-model.md Monthly Budget.monthKey and Monthly Budget.amount in app/src/main/java/com/example/pocketflow/preferences/FinancePreferences.java.
-- [ ] T031 [US4] Add a Vietnamese current-month budget editor, validation messages, unset/zero distinction, and remaining-budget display to app/src/main/res/layout/activity_dashboard.xml and app/src/main/res/values/strings.xml.
-- [ ] T032 [US4] Connect DashboardActivity budget edits and current-month remaining calculation using data-model.md Monthly Budget.monthKey and Monthly Budget.amount in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
-- [ ] T033 [US4] Refresh budget display after preference writes and keep invalid values from changing the saved budget in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
+- [x] T030 [US4] Extend FinancePreferences with per-month budget access using data-model.md Monthly Budget.monthKey and Monthly Budget.amount in app/src/main/java/com/example/pocketflow/preferences/FinancePreferences.java.
+- [x] T031 [US4] Add a Vietnamese current-month budget editor, validation messages, unset/zero distinction, and remaining-budget display to app/src/main/res/layout/activity_dashboard.xml and app/src/main/res/values/strings.xml.
+- [x] T032 [US4] Connect DashboardActivity budget edits and current-month remaining calculation using data-model.md Monthly Budget.monthKey and Monthly Budget.amount in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
+- [x] T033 [US4] Refresh budget display after preference writes and keep invalid values from changing the saved budget in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
 
 **Checkpoint**: Each calendar month has a separate optional budget and the dashboard reflects the current month only.
 
