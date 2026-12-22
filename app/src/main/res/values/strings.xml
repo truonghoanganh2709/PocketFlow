@@ -12,6 +12,9 @@
     <string name="no_category_spending">Chưa có chi tiêu theo danh mục</string>
     <string name="recent_transactions_title">Giao dịch gần đây</string>
     <string name="no_transactions_yet">Chưa có giao dịch nào</string>
+    <string name="largest_expense_value">%1$s · %2$s</string>
+    <string name="category_total_value">%1$s · %2$s</string>
+    <string name="transaction_summary_detail">%1$s · %2$s</string>
     <string name="history_title">Lịch sử giao dịch</string>
     <string name="transactions_subtitle">Theo dõi thu nhập và chi tiêu của bạn</string>
     <string name="transactions_empty">Chưa có giao dịch nào.\nThêm giao dịch đầu tiên để bắt đầu.</string>
