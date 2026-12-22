@@ -1,4 +1,4 @@
-﻿# Feature Specification: PocketFlow – Personal Expense Tracker
+# Feature Specification: PocketFlow – Personal Expense Tracker
 
 **Feature Branch**: `002-pocketflow-personal-expense-tracker`
 **Created**: 2026-12-20
@@ -63,6 +63,76 @@ As a user, I can set or update a monthly spending budget and see how much remain
 1. **Given** the budget control, **When** I enter a valid non-negative budget and save, **Then** it is retained and used for the current month’s remaining-budget calculation.
 2. **Given** a budget and current-month expenses exceeding it, **When** I view the dashboard, **Then** the remaining amount is shown as a negative amount (over budget).
 
+### User Story 5 - Analyze financial activity (Priority: P1)
+
+As a user, I can analyze income, expenses, categories, trends, and period-over-period changes using real saved transactions.
+
+**Independent Test**: Seed a controlled local database with known transactions across daily, weekly, monthly, and prior periods, then verify filter membership, totals, category ranking, trends, comparisons, and empty states.
+
+**Acceptance Scenarios**:
+1. Given a date range and optional transaction type, when I request analytics, then totals include only matching SQLite transactions and balance is income minus expense.
+2. Given expense records in the selected period, when I view category analysis, then category totals and highest-spending categories match independently calculated values.
+3. Given a current period and an available previous period, when I compare them, then the app shows absolute and percentage change and handles a zero previous total without division errors.
+4. Given daily, weekly, or monthly grouping, when I change the grouping, then trend buckets use local calendar boundaries and include zero-activity buckets where the display range requires them.
+
+### User Story 6 - Manage budgets (Priority: P1)
+
+As a user, I can manage total and category budgets for individual calendar months and understand usage and warnings.
+
+**Independent Test**: Create and modify month-specific total/category limits, add/edit/delete matching transactions, and verify spent, remaining, percentage, thresholds, and historical month isolation.
+
+**Acceptance Scenarios**:
+1. Given valid budget details, when I create, edit, or delete a total or category budget, then only that budget record changes and the result persists offline.
+2. Given a budget and matching expenses in its month, when I view it, then spent is the sum of matching expenses, remaining is limit minus spent, and usage is spent divided by limit with defined zero-limit behavior.
+3. Given usage reaches 80% or 100%, when I view the budget, then the correct warning is displayed; category budgets count only their category and total budgets count all expenses.
+4. Given a later calendar month, when I configure its budget, then prior month budgets remain available unchanged.
+
+### User Story 7 - Track savings goals (Priority: P2)
+
+As a user, I can track goal progress and explicitly record deposits or withdrawals without distorting ordinary income and expense analytics.
+
+**Independent Test**: Create a goal, contribute and withdraw, edit/pause/resume/complete it, and verify balance, progress, statuses, and contribution history while ordinary transaction totals remain unchanged.
+
+**Acceptance Scenarios**:
+1. Given valid name and positive target, when I create or edit a goal, then its target, current amount, optional target date, and status persist.
+2. Given an active goal, when I contribute or withdraw, then a dated contribution-history entry is recorded, the current amount changes correctly, and invalid negative balances are rejected.
+3. Given a paused or completed goal, when I attempt a contribution, then the action is rejected with an explanation; a completed goal is not silently reopened.
+4. Given a goal contribution, when I view ordinary transaction analytics, then it is not counted as income or expense unless the user separately records an ordinary transaction.
+
+### User Story 8 - Track recurring transactions (Priority: P2)
+
+As a user, I can schedule recurring income or expenses, see upcoming and due occurrences, and confirm each occurrence before it becomes an actual transaction.
+
+**Independent Test**: Exercise daily, weekly, monthly, and yearly schedules, pause/resume/delete them, verify due dates and reminders, and confirm that only an explicit confirmation creates an actual transaction.
+
+**Acceptance Scenarios**:
+1. Given valid recurring details, when I create a schedule, then frequency, start date, optional end date, type, category, amount, and next due date persist.
+2. Given a due schedule, when I view upcoming items, then due status is accurate; no future-dated transaction is created automatically.
+3. Given a due occurrence, when I confirm payment/receipt, then exactly one transaction with that occurrence date is created and the schedule advances; repeated confirmation cannot duplicate it.
+4. Given a paused or deleted schedule, when due processing runs, then it creates no transaction; resuming follows the defined next-occurrence rule.
+5. Given notification permission is denied or the device restarts, when reminders are scheduled, then core schedule data remains available and the app gracefully reports or recovers reminder state.
+
+### User Story 9 - Review an integrated dashboard (Priority: P1)
+
+As a user, I can review balance, monthly totals, spending, budgets, savings goals, upcoming recurring items, and recent transactions in one place.
+
+**Independent Test**: With related real local records across all modules, compare every displayed dashboard summary with the underlying module calculations and verify empty states when modules have no records.
+
+**Acceptance Scenarios**:
+1. Given saved transactions, when I open the dashboard, then total financial balance and current-month income/expenses agree with FinanceCalculator rules.
+2. Given budgets, goals, or schedules, when I open the dashboard, then progress and upcoming items reflect persisted records and refresh after changes.
+3. Given any module has no data, when I open the dashboard, then its empty state is clear and no placeholder financial values are presented as user data.
+
+### Further Edge Cases
+
+- Analytics ranges are reversed, cross year boundaries, include no rows, or have zero prior-period totals.
+- A budget limit is zero, expense totals exceed a limit, or a transaction is edited/deleted after a budget summary was shown.
+- Savings withdrawals exceed saved amount; concurrent UI actions cannot make a goal balance negative.
+- Monthly recurring dates fall on days absent from a month (for example the 31st); the recurrence rule clamps to the last day of that month and proceeds using the original day anchor in later months.
+- A recurring occurrence is confirmed twice, skipped by a paused interval, or reaches an end date; occurrence identity prevents duplicates.
+- Android notification permission is denied, notifications are disabled by the OS, or reboot occurs; notification delivery is best-effort and never controls financial persistence.
+- A database upgrade fails partway; SQLite transaction rollback must leave the prior schema and transaction data usable.
+
 ### Edge Cases
 
 - No transactions exist, or a selected filter has no matching transactions.
@@ -92,10 +162,19 @@ As a user, I can set or update a monthly spending budget and see how much remain
 - **FR-013**: The interface MUST be Vietnamese, including labels, validation messages, empty states, and navigation; monetary values MUST use Vietnamese VND formatting.
 - **FR-014**: The app MUST provide DashboardActivity, AddEditTransactionActivity, and TransactionHistoryActivity screens and allow users to navigate among the relevant tasks.
 - **FR-015**: The application MUST operate offline and MUST NOT require a network connection for its core transaction, budget, history, or dashboard tasks.
-- **FR-016**: The implementation MUST follow the project constitution: native Android Java/XML, simple MVC separation of Model, Database, Business Logic, Activities, Adapters, and Preferences, with readable, beginner-friendly code.
+- **FR-016**: The implementation MUST follow the project constitution: native Android Java/XML and readable, beginner-friendly code. `TransactionDatabaseHelper` MUST own SQLite lifecycle, schema, version, and migrations; repositories MUST own CRUD and queries; services MUST own business rules and calculations; Activities MUST own UI and user interaction; adapters and preferences MUST remain separate concerns.
 - **FR-017**: The app MUST use SQLiteOpenHelper for transaction storage, an ArrayList for loaded transaction objects, RecyclerView for transaction history, Intent-based Activity navigation, DatePickerDialog for selecting transaction dates, and String resources for visible text.
 - **FR-018**: The app MUST use SharedPreferences for monthly budget and selected filter preferences.
-- **FR-019**: Screens MUST remain usable across phone widths and orientations and follow the constitution’s dark navy, emerald green, white, and light gray visual direction.
+- **FR-019**: Screens MUST use the constitution’s original Premium Fintech Light Mode direction: white/very light gray surfaces, coral/pink brand accent, deep navy primary text, neutral gray secondary text, and green/red/amber semantic financial states. Typography, spacing, cards, charts, navigation, and interaction states MUST remain consistent, accessible, and responsive across phone widths and orientations. The design MUST NOT copy Monzo branding or reduce financial data readability.
+- **FR-020**: Analytics MUST support daily, weekly, and monthly periods, date-range and transaction-type filters, category totals/ranking, spending trends, previous-period comparisons, and empty/zero-denominator states using persisted transactions only.
+- **FR-021**: Budgets MUST support monthly total and category-specific limits with create, edit, delete, spent, remaining, usage percentage, and configurable warning thresholds (default 80% and exceeded at 100%); SharedPreferences MUST be the sole authoritative budget store and historical month values MUST remain preserved.
+- **FR-022**: Savings goals MUST support create, edit, pause, resume, complete, positive target amounts, current saved amount, optional target date, contribution/withdrawal history, and progress. Goal movements MUST NOT silently become ordinary transactions.
+- **FR-023**: Recurring schedules MUST support income/expense, daily/weekly/monthly/yearly frequency, start and optional end date, upcoming/due state, pause/resume/delete, reminders, and explicit occurrence confirmation. The app MUST NOT automatically create future-dated transactions.
+- **FR-024**: Confirming a recurring occurrence MUST atomically create at most one actual transaction dated for that occurrence and advance schedule state; retry/repeated taps MUST NOT duplicate it.
+- **FR-025**: Dashboard MUST integrate persisted balance, monthly totals, spending overview, budget progress, savings goal progress, upcoming recurring occurrences, and recent transactions, with truthful empty states.
+- **FR-026**: New SQLite schema versions for savings goals and recurring schedules MUST use ordered, transactional, non-destructive migrations; existing transaction rows and CRUD semantics MUST be preserved. Budgets MUST NOT use SQLite. Destructive table drops are prohibited.
+- **FR-027**: Notification delivery is best-effort and local; denial/unavailability MUST NOT block core schedule access or transaction persistence.
+- **FR-028**: New module input MUST be validated before persistence; storage errors MUST be surfaced without reporting a successful operation.
 
 ### Key Entities *(include if data involved)*
 
@@ -103,6 +182,12 @@ As a user, I can set or update a monthly spending budget and see how much remain
 - **Monthly budget**: A user-configured spending limit associated with a specific calendar month; current-month expenses determine that month's remaining amount.
 - **History filter**: The user's selected view of all transactions, income only, or expenses only.
 - **Category summary**: The summed current-month expense amount for each expense category represented in the records.
+- **Budget preference**: A month-keyed total or category-specific spending limit stored only in SharedPreferences; spent and remaining are derived from matching SQLite expenses.
+- **Savings goal**: A named target with target amount, current saved amount, optional target date, lifecycle status, and dated contribution/withdrawal history.
+- **Goal movement**: A positive deposit or withdrawal linked to a savings goal, separate from ordinary transactions.
+- **Recurring schedule**: A local template for an income or expense with recurrence rule, date bounds, lifecycle status, and next due occurrence.
+- **Recurring occurrence**: A uniquely identified due instance; only explicit confirmation creates its actual transaction.
+- **Analytics result**: Derived period totals, grouped series, category rankings, and comparison values; never a separately authoritative stored total.
 
 ## Success Criteria *(mandatory)*
 
@@ -117,7 +202,7 @@ As a user, I can set or update a monthly spending budget and see how much remain
 
 ## Assumptions
 
-- The app is for one person on one device; accounts, synchronization, exports, recurring transactions, and shared budgets are outside this feature.
+- The app is for one person on one device; accounts, synchronization, exports, and shared budgets are outside this feature. Recurring transactions are in scope as defined by User Story 8.
 - Each calendar month has its own optional budget amount; setting or updating one month budget does not change another month budget.
 - Transaction dates use the device’s local calendar date, may be today or earlier, and cannot be in the future. A transaction is in the current month when its date falls within the device-local current calendar month.
 - Balance means current-month income minus current-month expenses. Budget remaining means budget minus expenses only.

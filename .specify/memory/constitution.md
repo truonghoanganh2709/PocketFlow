@@ -1,17 +1,15 @@
 <!--
 Sync Impact Report
-- Version change: unversioned template → 1.0.0
+- Version change: 1.0.0 → 2.0.0
 - Modified principles:
-  - [PRINCIPLE_1_NAME] → I. Academic Fidelity
-  - [PRINCIPLE_2_NAME] → II. Simple MVC Structure
-  - [PRINCIPLE_3_NAME] → III. Readable Java
-  - [PRINCIPLE_4_NAME] → IV. Persistent, Validated Data
-  - [PRINCIPLE_5_NAME] → V. Vietnamese Finance Interface
-- Added sections:
-  - Technology and Platform Constraints
-  - Development and Verification
+  - V. Vietnamese Finance Interface → V. Vietnamese Premium Fintech Interface
+- Added sections: none
 - Removed sections: none
-- Follow-up TODOs: none
+- Reason: Replace the obsolete dark navy/emerald visual mandate with the user-approved
+  light-mode coral/pink Premium Fintech direction while preserving Vietnamese usability,
+  VND readability, accessibility, and responsive behavior.
+- Follow-up TODOs: none. Feature documents and redesign tasks are synchronized; no code
+  implementation is included in this amendment.
 -->
 
 # PocketFlow Constitution
@@ -78,15 +76,33 @@ see.
 Rationale: Expense data is useless if a restart drops it or a bad write looks
 successful.
 
-### V. Vietnamese Finance Interface
+### V. Vietnamese Premium Fintech Interface
 
-The interface MUST be Vietnamese. The visual design MUST read as a modern,
-professional finance app and MUST use dark navy, emerald green, white, and
-light gray. Layouts MUST remain usable across phone widths and orientations.
-Currency MUST be formatted with the Vietnamese locale and the VND currency.
+The interface MUST use Vietnamese and present money in VND using Vietnamese
+locale conventions. The visual identity MUST be modern, clean, minimal, friendly,
+and professional, with Light Mode as the default. White and very light gray MUST
+form the primary surfaces; deep navy MUST be used for important text; coral/pink
+MUST be the primary brand accent. Green, red, and amber MUST retain their
+financial meanings for positive, negative, and warning states respectively.
+Coral/pink MUST NOT replace those semantic financial colors.
 
-Rationale: The assignment specifies both the language and the money format
-users will check on screen.
+Typography MUST provide a clear hierarchy and readable Vietnamese text. Balances,
+income, expenses, and budgets MUST be easy to read and compare. Cards, corner
+radii, spacing, navigation, charts, buttons, and inputs MUST use a consistent
+visual system. Charts MUST remain legible on light surfaces. Interactive controls
+MUST expose clear pressed, selected, disabled, and error states and usable touch
+targets. Contrast MUST support accessibility. Motion MUST be restrained; gradients,
+animation, and decoration MUST NOT obscure financial information.
+
+The design MUST NOT copy Monzo logos, wordmarks, proprietary assets, or distinctive
+brand identity. Screens MUST avoid excessive cards and color. Visual styling MUST
+not confuse income, expense, budget, and savings information or reduce data
+readability. Layouts MUST remain usable across supported phone widths and
+orientations.
+
+Rationale: PocketFlow uses a Premium Fintech visual direction inspired by common
+product patterns while keeping original branding, clear financial semantics,
+Vietnamese usability, and accessible data presentation.
 
 ## Technology and Platform Constraints
 
@@ -150,4 +166,4 @@ The ratification date stays on the first adopted version. The last-amended
 date changes on every amendment. Complexity beyond this constitution MUST be
 justified in the spec or plan that introduces it.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-20
+**Version**: 2.0.0 | **Ratified**: 2026-12-20 | **Last Amended**: 2026-12-22
