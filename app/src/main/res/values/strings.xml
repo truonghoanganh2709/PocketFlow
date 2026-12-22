@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">PocketFlow</string>
     <string name="dashboard_title">Giao dịch</string>
+    <string name="history_title">Lịch sử giao dịch</string>
     <string name="transactions_subtitle">Theo dõi thu nhập và chi tiêu của bạn</string>
     <string name="transactions_empty">Chưa có giao dịch nào.\nThêm giao dịch đầu tiên để bắt đầu.</string>
     <string name="transaction_details">Thông tin giao dịch</string>

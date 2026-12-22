@@ -16,7 +16,7 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 - [x] T001 Verify Java 11 and the required AppCompat, Material Components, RecyclerView, and ConstraintLayout dependencies in app/build.gradle.kts and gradle/libs.versions.toml; add only missing dependencies using the version catalog.
 - [x] T002 [P] Replace starter app text and define Vietnamese shared strings, palette colors, and app theme in app/src/main/res/values/strings.xml, app/src/main/res/values/colors.xml, and app/src/main/res/values/themes.xml.
-- [ ] T003 Register DashboardActivity, AddEditTransactionActivity, and TransactionHistoryActivity and make DashboardActivity the launcher in app/src/main/AndroidManifest.xml.
+- [x] T003 Register DashboardActivity, AddEditTransactionActivity, and TransactionHistoryActivity and make DashboardActivity the launcher in app/src/main/AndroidManifest.xml.
 
 ---
 

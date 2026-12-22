@@ -12,6 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Pocketflow">
         <activity android:name=".activity.AddEditTransactionActivity" android:exported="false" />
+        <activity android:name=".activity.TransactionHistoryActivity" android:exported="false" />
         <activity
             android:name=".activity.DashboardActivity"
             android:exported="true"
