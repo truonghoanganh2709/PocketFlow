@@ -1,5 +1,4 @@
 package com.example.pocketflow.activity;
-
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,7 +16,6 @@ import com.example.pocketflow.model.Transaction;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
-
 public class AddEditTransactionActivity extends AppCompatActivity {
     public static final String EXTRA_TRANSACTION_ID = "transaction_id";
     private static final String[] INCOME_KEYS = {"Salary", "Bonus", "Investment", "Other income"};
@@ -45,6 +43,7 @@ public class AddEditTransactionActivity extends AppCompatActivity {
         dateButton.setOnClickListener(v -> chooseDate());
         deleteButton.setOnClickListener(v -> confirmDelete());
     }
+    
     private void updateCategories(int selection) {
         String[] labels = getResources().getStringArray(type.getSelectedItemPosition() == 0 ? R.array.income_categories : R.array.expense_categories);
         category.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, labels));
