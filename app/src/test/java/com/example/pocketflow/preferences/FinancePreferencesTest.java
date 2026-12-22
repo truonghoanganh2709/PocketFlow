@@ -1,0 +1,230 @@
+package com.example.pocketflow.preferences;
+
+import android.content.SharedPreferences;
+import org.junit.Test;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+public class FinancePreferencesTest {
+    @Test
+    public void defaultsToAllWhenUnset() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+
+        assertEquals(FinancePreferences.FILTER_ALL, preferences.getHistoryFilter());
+    }
+
+    @Test
+    public void persistsAndRestoresAllIncomeAndExpenseFilters() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences writer = new FinancePreferences(storage);
+
+        assertTrue(writer.setHistoryFilter(FinancePreferences.FILTER_INCOME));
+        assertEquals(FinancePreferences.FILTER_INCOME, new FinancePreferences(storage).getHistoryFilter());
+
+        assertTrue(writer.setHistoryFilter(FinancePreferences.FILTER_EXPENSE));
+        assertEquals(FinancePreferences.FILTER_EXPENSE, new FinancePreferences(storage).getHistoryFilter());
+
+        assertTrue(writer.setHistoryFilter(FinancePreferences.FILTER_ALL));
+        assertEquals(FinancePreferences.FILTER_ALL, new FinancePreferences(storage).getHistoryFilter());
+    }
+
+    @Test
+    public void rejectsInvalidOrNullFilterWithoutChangingSavedValue() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+
+        assertTrue(preferences.setHistoryFilter(FinancePreferences.FILTER_INCOME));
+        assertFalse(preferences.setHistoryFilter("INVALID"));
+        assertFalse(preferences.setHistoryFilter(""));
+        assertFalse(preferences.setHistoryFilter(null));
+        assertEquals(FinancePreferences.FILTER_INCOME, preferences.getHistoryFilter());
+    }
+
+    @Test
+    public void fallsBackToAllWhenStoredValueIsUnrecognized() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        storage.values.put(FinancePreferences.KEY_HISTORY_FILTER, "CORRUPTED");
+        FinancePreferences preferences = new FinancePreferences(storage);
+
+        assertEquals(FinancePreferences.FILTER_ALL, preferences.getHistoryFilter());
+    }
+
+    @Test
+    public void returnsFalseAndKeepsPriorValueWhenCommitFails() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+        assertTrue(preferences.setHistoryFilter(FinancePreferences.FILTER_EXPENSE));
+
+        storage.commitResult = false;
+        assertFalse(preferences.setHistoryFilter(FinancePreferences.FILTER_INCOME));
+        assertEquals(FinancePreferences.FILTER_EXPENSE, preferences.getHistoryFilter());
+    }
+
+    private static final class FakeSharedPreferences implements SharedPreferences {
+        final Map<String, Object> values = new HashMap<>();
+        boolean commitResult = true;
+
+        @Override
+        public Map<String, ?> getAll() {
+            return new HashMap<>(values);
+        }
+
+        @Override
+        public String getString(String key, String defValue) {
+            Object value = values.get(key);
+            return value instanceof String ? (String) value : defValue;
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public Set<String> getStringSet(String key, Set<String> defValues) {
+            Object value = values.get(key);
+            return value instanceof Set ? new HashSet<>((Set<String>) value) : defValues;
+        }
+
+        @Override
+        public int getInt(String key, int defValue) {
+            Object value = values.get(key);
+            return value instanceof Integer ? (Integer) value : defValue;
+        }
+
+        @Override
+        public long getLong(String key, long defValue) {
+            Object value = values.get(key);
+            return value instanceof Long ? (Long) value : defValue;
+        }
+
+        @Override
+        public float getFloat(String key, float defValue) {
+            Object value = values.get(key);
+            return value instanceof Float ? (Float) value : defValue;
+        }
+
+        @Override
+        public boolean getBoolean(String key, boolean defValue) {
+            Object value = values.get(key);
+            return value instanceof Boolean ? (Boolean) value : defValue;
+        }
+
+        @Override
+        public boolean contains(String key) {
+            return values.containsKey(key);
+        }
+
+        @Override
+        public Editor edit() {
+            return new FakeEditor();
+        }
+
+        @Override
+        public void registerOnSharedPreferenceChangeListener(OnSharedPreferenceChangeListener listener) {
+        }
+
+        @Override
+        public void unregisterOnSharedPreferenceChangeListener(OnSharedPreferenceChangeListener listener) {
+        }
+
+        private final class FakeEditor implements Editor {
+            private final Map<String, Object> pending = new HashMap<>();
+            private final Set<String> removals = new HashSet<>();
+            private boolean clearRequested;
+
+            @Override
+            public Editor putString(String key, String value) {
+                if (value == null) {
+                    removals.add(key);
+                    pending.remove(key);
+                } else {
+                    pending.put(key, value);
+                    removals.remove(key);
+                }
+                return this;
+            }
+
+            @Override
+            public Editor putStringSet(String key, Set<String> values) {
+                if (values == null) {
+                    removals.add(key);
+                    pending.remove(key);
+                } else {
+                    pending.put(key, new HashSet<>(values));
+                    removals.remove(key);
+                }
+                return this;
+            }
+
+            @Override
+            public Editor putInt(String key, int value) {
+                pending.put(key, value);
+                removals.remove(key);
+                return this;
+            }
+
+            @Override
+            public Editor putLong(String key, long value) {
+                pending.put(key, value);
+                removals.remove(key);
+                return this;
+            }
+
+            @Override
+            public Editor putFloat(String key, float value) {
+                pending.put(key, value);
+                removals.remove(key);
+                return this;
+            }
+
+            @Override
+            public Editor putBoolean(String key, boolean value) {
+                pending.put(key, value);
+                removals.remove(key);
+                return this;
+            }
+
+            @Override
+            public Editor remove(String key) {
+                removals.add(key);
+                pending.remove(key);
+                return this;
+            }
+
+            @Override
+            public Editor clear() {
+                clearRequested = true;
+                pending.clear();
+                removals.clear();
+                return this;
+            }
+
+            @Override
+            public boolean commit() {
+                if (!commitResult) {
+                    return false;
+                }
+                if (clearRequested) {
+                    values.clear();
+                    clearRequested = false;
+                }
+                for (String key : removals) {
+                    values.remove(key);
+                }
+                values.putAll(pending);
+                removals.clear();
+                pending.clear();
+                return true;
+            }
+
+            @Override
+            public void apply() {
+                commit();
+            }
+        }
+    }
+}

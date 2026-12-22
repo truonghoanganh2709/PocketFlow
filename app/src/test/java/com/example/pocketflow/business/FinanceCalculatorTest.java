@@ -91,4 +91,27 @@ public class FinanceCalculatorTest {
         assertEquals(new HashSet<>(Arrays.asList(2L, 3L)), sameDateIds);
         assertEquals("2026-12-01", transactions.get(0).getDate());
     }
+
+    @Test public void filterByTypeFiltersIncomeExpenseAndDefaultsToAll() {
+        ArrayList<Transaction> transactions = new ArrayList<>(Arrays.asList(
+                transaction(1, 100, "EXPENSE", "Food", "2026-12-22"),
+                transaction(2, 200, "INCOME", "Salary", "2026-12-20"),
+                transaction(3, 300, "EXPENSE", "Bills", "2026-12-18")
+        ));
+
+        ArrayList<Transaction> all = FinanceCalculator.filterByType(transactions, "ALL");
+        ArrayList<Transaction> income = FinanceCalculator.filterByType(transactions, "INCOME");
+        ArrayList<Transaction> expense = FinanceCalculator.filterByType(transactions, "EXPENSE");
+        ArrayList<Transaction> fallbackNull = FinanceCalculator.filterByType(transactions, null);
+        ArrayList<Transaction> fallbackUnknown = FinanceCalculator.filterByType(transactions, "OTHER");
+
+        assertEquals(3, all.size());
+        assertEquals(1, income.size());
+        assertEquals(2L, income.get(0).getId());
+        assertEquals(2, expense.size());
+        assertEquals(1L, expense.get(0).getId());
+        assertEquals(3L, expense.get(1).getId());
+        assertEquals(3, fallbackNull.size());
+        assertEquals(3, fallbackUnknown.size());
+    }
 }

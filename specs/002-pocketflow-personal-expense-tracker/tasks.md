@@ -86,16 +86,16 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 ### Verification tasks
 
-- [ ] T021 [P] [US3] Add preference checks for default All and persistence/restoration of All, Income, and Expense filter values in app/src/test/java/com/example/pocketflow/preferences/FinancePreferencesTest.java.
-- [ ] T022 [P] [US3] Add Activity checks for RecyclerView ordering, all three filters, selected-filter restoration, and row-to-edit navigation in app/src/androidTest/java/com/example/pocketflow/activity/TransactionHistoryActivityTest.java.
+- [x] T021 [P] [US3] Add preference checks for default All and persistence/restoration of All, Income, and Expense filter values in app/src/test/java/com/example/pocketflow/preferences/FinancePreferencesTest.java.
+- [x] T022 [P] [US3] Add Activity checks for RecyclerView ordering, all three filters, selected-filter restoration, and row-to-edit navigation in app/src/androidTest/java/com/example/pocketflow/activity/TransactionHistoryActivityTest.java.
 
 ### Implementation tasks
 
-- [ ] T023 [US3] Implement persistent history-filter access with stable ALL, INCOME, and EXPENSE values in app/src/main/java/com/example/pocketflow/preferences/FinancePreferences.java.
-- [ ] T024 [US3] Build the Vietnamese history filter controls and RecyclerView layout in app/src/main/res/layout/activity_transaction_history.xml.
-- [ ] T025 [US3] Implement TransactionAdapter using an ArrayList of Transaction objects, binding localized type/category/date/amount and click callbacks in app/src/main/java/com/example/pocketflow/adapter/TransactionAdapter.java.
-- [ ] T026 [US3] Implement TransactionHistoryActivity to load newest-first records, apply the persisted filter, show a localized empty state, and open selected rows in AddEditTransactionActivity in app/src/main/java/com/example/pocketflow/activity/TransactionHistoryActivity.java.
-- [ ] T027 [US3] Add navigation from DashboardActivity to TransactionHistoryActivity and refresh dashboard data after history edits or confirmed deletions in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
+- [x] T023 [US3] Implement persistent history-filter access with stable ALL, INCOME, and EXPENSE values in app/src/main/java/com/example/pocketflow/preferences/FinancePreferences.java.
+- [x] T024 [US3] Build the Vietnamese history filter controls and RecyclerView layout in app/src/main/res/layout/activity_transaction_history.xml.
+- [x] T025 [US3] Implement TransactionAdapter using an ArrayList of Transaction objects, binding localized type/category/date/amount and click callbacks in app/src/main/java/com/example/pocketflow/adapter/TransactionAdapter.java.
+- [x] T026 [US3] Implement TransactionHistoryActivity to load newest-first records, apply the persisted filter, show a localized empty state, and open selected rows in AddEditTransactionActivity in app/src/main/java/com/example/pocketflow/activity/TransactionHistoryActivity.java.
+- [x] T027 [US3] Add navigation from DashboardActivity to TransactionHistoryActivity and refresh dashboard data after history edits or confirmed deletions in app/src/main/java/com/example/pocketflow/activity/DashboardActivity.java.
 
 **Checkpoint**: History filtering and selection persistence work without changing transaction records except through the edit flow.
 

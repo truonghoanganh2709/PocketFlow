@@ -17,6 +17,15 @@
     <string name="transaction_summary_detail">%1$s · %2$s</string>
     <string name="transaction_type_category">%1$s · %2$s</string>
     <string name="history_title">Lịch sử giao dịch</string>
+    <string name="view_history">Xem lịch sử</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_income">Thu nhập</string>
+    <string name="filter_expense">Chi tiêu</string>
+    <string name="history_empty_all">Chưa có giao dịch nào.</string>
+    <string name="history_empty_income">Chưa có giao dịch thu nhập nào.</string>
+    <string name="history_empty_expense">Chưa có giao dịch chi tiêu nào.</string>
+    <string name="history_load_error">Không thể tải lịch sử giao dịch. Vui lòng thử lại.</string>
+    <string name="back">Quay lại</string>
     <string name="transactions_subtitle">Theo dõi thu nhập và chi tiêu của bạn</string>
     <string name="transactions_empty">Chưa có giao dịch nào.\nThêm giao dịch đầu tiên để bắt đầu.</string>
     <string name="transaction_details">Thông tin giao dịch</string>
