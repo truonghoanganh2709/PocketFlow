@@ -1,4 +1,4 @@
-﻿# Quickstart: PocketFlow Validation
+# Quickstart: PocketFlow Validation
 
 This guide describes validation to run during implementation. It does not implement application code.
 
@@ -32,4 +32,24 @@ Expected: the debug app builds, unit checks pass for business rules/preferences,
 ## Related design
 
 See [data-model.md](data-model.md) for fields, calculations, and validation, and [contracts/ui-contract.md](contracts/ui-contract.md) for screen-specific behavior.
+
+## Recorded acceptance run
+
+**Date**: 2026-12-23
+**Environment**: JDK 17, Android SDK 36, API 36 x86_64 emulator.
+
+| Scenario | Result | Evidence |
+|---|---|---|
+| Vietnamese dashboard, empty states, and VND | Pass | Dashboard instrumentation checks and emulator launch; resource-backed Vietnamese labels and VND values rendered. |
+| Create, edit, and reject invalid transactions | Pass | `TransactionEditorAcceptanceTest` creates then edits one row without duplication; invalid zero amount leaves the saved record unchanged. `TransactionValidatorTest` covers empty fields, non-positive amounts, mismatched categories, and future dates. |
+| Delete confirmation | Pass | `TransactionEditorAcceptanceTest` cancels deletion and verifies the row remains, then confirms deletion and verifies it is removed. |
+| Monthly calculations and boundaries | Pass | `FinanceCalculatorTest` checks totals, balance, largest expense, category sums, empty data, and adjacent-month boundaries. |
+| Separate budgets, unset/zero, and over-budget values | Pass | `DashboardBudgetTest` checks month isolation, invalid input, zero, remaining values, and negative over-budget results. |
+| History ordering, filters, and persistence | Pass | `TransactionHistoryActivityTest` checks newest-first order, all filters, empty state, recreation, relaunch, and row-to-edit navigation. |
+| Database persistence and failed operation reporting | Pass | `TransactionRepositoryTest` closes and reopens the repository, verifies stored fields and CRUD, and confirms missing-row update/delete return false. No UI storage-fault injection seam exists, so a forced SQLite failure was not simulated. |
+| Recreation and responsive layouts | Pass | `ActivityRecreationTest` rotates the dashboard and checks its budget input, then recreates history and checks the selected filter. Dashboard was launched and inspected at 360×800, 900×1280, and 800×360 emulator sizes; content remains reachable by scrolling. |
+
+**Commands**: With `JAVA_HOME` set to Eclipse Temurin 17.0.21 and Android SDK 36, `testDebugUnitTest assembleDebug connectedDebugAndroidTest` completed successfully after the shared UI redesign. Unit tests and debug assembly passed; the connected suite reported 43 tests, 0 skipped, and 0 failed on the API 36 x86_64 emulator. The run includes analytics filters/chart/empty state, budget CRUD and warnings, savings goal lifecycle/movements, recurring confirmation/idempotency, dashboard integration/navigation/error state, transaction editing/deletion, migration rollback/preservation, and `ActivityRecreationTest` for dashboard and history.
+
+The final emulator launch showed the coral action, navy hierarchy, neutral surfaces, semantic income color, and rounded outlined controls in Light Mode. Dashboard content below the initial viewport remains reachable by scrolling; responsive size/orientation and accessibility descriptions are exercised by the connected UI tests. Offline core behavior is supported by the manifest having no `INTERNET` permission and no required network dependency. Persistence is verified through repository close/reopen, Activity relaunch, and stored preference/database checks. A controllable UI storage-fault injection seam is not present; database read-error presentation and failed repository operations are covered by tests.
 

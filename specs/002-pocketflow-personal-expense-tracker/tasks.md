@@ -127,10 +127,10 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 
 **Purpose**: Confirm end-to-end requirements across stories and supported phone configurations.
 
-- [ ] T034 [P] Verify all visible interface text and category labels are Vietnamese string resources in app/src/main/res/values/strings.xml and all feature layouts under app/src/main/res/layout/.
-- [ ] T035 [P] Verify the app has no network permission or required network dependency for core flows in app/src/main/AndroidManifest.xml and app/build.gradle.kts.
-- [ ] T036 Verify orientation recreation preserves the active screen state and the history filter preference in app/src/androidTest/java/com/example/pocketflow/activity/ActivityRecreationTest.java.
-- [ ] T037 Run the quickstart acceptance scenarios and record results in specs/002-pocketflow-personal-expense-tracker/quickstart.md.
+- [x] T034 [P] Verify all visible interface text and category labels are Vietnamese string resources in app/src/main/res/values/strings.xml and all feature layouts under app/src/main/res/layout/.
+- [x] T035 [P] Verify the app has no network permission or required network dependency for core flows in app/src/main/AndroidManifest.xml and app/build.gradle.kts.
+- [x] T036 Verify orientation recreation preserves the active screen state and the history filter preference in app/src/androidTest/java/com/example/pocketflow/activity/ActivityRecreationTest.java.
+- [x] T037 Run the quickstart acceptance scenarios and record results in specs/002-pocketflow-personal-expense-tracker/quickstart.md.
 
 ---
 
@@ -139,69 +139,69 @@ Every task uses - [ ] T### [P?] [US#?] Description with exact file paths. [P] ma
 Dependencies are explicit task IDs. `None` means only the completed T001-T037 baseline is required. No task may start before its listed dependencies pass.
 
 ## Phase 8: Foundation and sequential database migrations
-- [ ] T038 [FND] Document v1 schema, non-destructive migration rules, rollback, and backup guidance in plan.md. Dependencies: none.
-- [ ] T039 [FND] Refactor transaction CRUD and query ownership into TransactionRepository; restrict TransactionDatabaseHelper to SQLite lifecycle, schema/version, migrations, and database access needed by the repository. Update AddEditTransactionActivity, DashboardActivity, and TransactionHistoryActivity to use the repository, and add repository CRUD regression coverage without changing behavior or schema. Dependencies: none.
-- [ ] T040 [FND] Implement the first concrete, additive SQLite migration for savings goals and goal movements in TransactionDatabaseHelper; add no CRUD/business logic and preserve the v1 transaction table and rows. Dependencies: T038, T039.
-- [ ] T041 [FND] Integration-test the implemented T040 migration using a version-1 fixture with multiple transactions; assert every field, ID, row count, new schema constraints, and TransactionRepository access/CRUD behavior after upgrade, then induce a migration failure and assert transactional rollback leaves the old schema/data usable. Dependencies: T040.
-- [ ] T042 [FND] Implement the next additive SQLite migration for recurring schedules and occurrences in TransactionDatabaseHelper; preserve transactions and savings-goal data and add no CRUD/business logic. Dependencies: T041.
-- [ ] T043 [FND] Integration-test the implemented T042 migration from the prior supported schema; assert recurring constraints, preservation of transaction and goal rows, and induced-failure transactional rollback. Dependencies: T042.
+- [x] T038 [FND] Document v1 schema, non-destructive migration rules, rollback, and backup guidance in plan.md. Dependencies: none.
+- [x] T039 [FND] Refactor transaction CRUD and query ownership into TransactionRepository; restrict TransactionDatabaseHelper to SQLite lifecycle, schema/version, migrations, and database access needed by the repository. Update AddEditTransactionActivity, DashboardActivity, and TransactionHistoryActivity to use the repository, and add repository CRUD regression coverage without changing behavior or schema. Dependencies: none.
+- [x] T040 [FND] Implement the first concrete, additive SQLite migration for savings goals and goal movements in TransactionDatabaseHelper; add no CRUD/business logic and preserve the v1 transaction table and rows. Dependencies: T038, T039.
+- [x] T041 [FND] Integration-test the implemented T040 migration using a version-1 fixture with multiple transactions; assert every field, ID, row count, new schema constraints, and TransactionRepository access/CRUD behavior after upgrade, then induce a migration failure and assert transactional rollback leaves the old schema/data usable. Dependencies: T040.
+- [x] T042 [FND] Implement the next additive SQLite migration for recurring schedules and occurrences in TransactionDatabaseHelper; preserve transactions and savings-goal data and add no CRUD/business logic. Dependencies: T041.
+- [x] T043 [FND] Integration-test the implemented T042 migration from the prior supported schema; assert recurring constraints, preservation of transaction and goal rows, and induced-failure transactional rollback. Dependencies: T042.
 
 ## Phase 9: US5 Analytics
-- [ ] T044 [US5] Test inclusive date-range filters, boundaries, reversed ranges, and empty ranges in AnalyticsCalculatorTest. Dependencies: none.
-- [ ] T045 [US5] Test transaction-type filtering and income/expense result correctness in AnalyticsCalculatorTest. Dependencies: T044.
-- [ ] T046 [US5] Test combined date-range and transaction-type filters in AnalyticsCalculatorTest. Dependencies: T044, T045.
-- [ ] T047 [US5] Test daily/weekly/monthly chart bucket data and zero-value buckets in AnalyticsCalculatorTest. Dependencies: T044.
-- [ ] T048 [US5] Test no-data chart and analytics empty states in AnalyticsCalculatorTest. Dependencies: T047.
-- [ ] T049 [US5] Test current-versus-previous period totals and percentage behavior at zero prior value in AnalyticsCalculatorTest. Dependencies: T044.
-- [ ] T050 [US5] Define analytics filter/result models and implement date/type transaction queries through TransactionRepository, reusing its transaction data-access boundary. Dependencies: T039, T044.
-- [ ] T051 [US5] Implement AnalyticsService calculations, category ranking, chart series, and comparison. Dependencies: T045, T046, T047, T049, T050.
-- [ ] T052 [US5] Implement AnalyticsActivity and accessible Vietnamese analytics layout, loading/error/empty states, chart descriptions and legends. Dependencies: T048, T051.
+- [x] T044 [US5] Test inclusive date-range filters, boundaries, reversed ranges, and empty ranges in AnalyticsCalculatorTest. Dependencies: none.
+- [x] T045 [US5] Test transaction-type filtering and income/expense result correctness in AnalyticsCalculatorTest. Dependencies: T044.
+- [x] T046 [US5] Test combined date-range and transaction-type filters in AnalyticsCalculatorTest. Dependencies: T044, T045.
+- [x] T047 [US5] Test daily/weekly/monthly chart bucket data and zero-value buckets in AnalyticsCalculatorTest. Dependencies: T044.
+- [x] T048 [US5] Test no-data chart and analytics empty states in AnalyticsCalculatorTest. Dependencies: T047.
+- [x] T049 [US5] Test current-versus-previous period totals and percentage behavior at zero prior value in AnalyticsCalculatorTest. Dependencies: T044.
+- [x] T050 [US5] Define analytics filter/result models and implement date/type transaction queries through TransactionRepository, reusing its transaction data-access boundary. Dependencies: T039, T044.
+- [x] T051 [US5] Implement AnalyticsService calculations, category ranking, chart series, and comparison. Dependencies: T045, T046, T047, T049, T050.
+- [x] T052 [US5] Implement AnalyticsActivity and accessible Vietnamese analytics layout, loading/error/empty states, chart descriptions and legends. Dependencies: T048, T051.
 
 ## Phase 10: US6 Expanded Budget (SharedPreferences only)
-- [ ] T053 [US6] Test preference keys, total/category scope, month isolation, unset/zero and historical preference retention. Dependencies: none.
-- [ ] T054 [US6] Test total/category spent, remaining, configurable threshold, 80% warning, 100% exceeded warning, and zero-limit behavior. Dependencies: T053.
-- [ ] T055 [US6] Extend FinancePreferences CRUD for month-specific total/category budgets; SharedPreferences is sole authority. Dependencies: T053.
-- [ ] T056 [US6] Implement BudgetService validation, expense matching, remaining and warning calculations. Dependencies: T054, T055, T050.
-- [ ] T057 [US6] Implement BudgetActivity create/edit/delete coordination and Vietnamese layout. Dependencies: T056.
+- [x] T053 [US6] Test preference keys, total/category scope, month isolation, unset/zero and historical preference retention. Dependencies: none.
+- [x] T054 [US6] Test total/category spent, remaining, configurable threshold, 80% warning, 100% exceeded warning, and zero-limit behavior. Dependencies: T053.
+- [x] T055 [US6] Extend FinancePreferences CRUD for month-specific total/category budgets; SharedPreferences is sole authority. Dependencies: T053.
+- [x] T056 [US6] Implement BudgetService validation, expense matching, remaining and warning calculations. Dependencies: T054, T055, T050.
+- [x] T057 [US6] Implement BudgetActivity create/edit/delete coordination and Vietnamese layout. Dependencies: T056.
 
 ## Phase 11: US7 Savings Goals
-- [ ] T058 [US7] Test optional target date and goal input validation. Dependencies: none.
-- [ ] T059 [US7] Implement SavingsGoalRepository CRUD and GoalMovement persistence/history queries using schema from T040 and the repository/database boundary from T039. Dependencies: T039, T041.
-- [ ] T060 [US7] Test contributions, withdrawals, rejected over-withdrawal and contribution-history ordering. Dependencies: T059.
-- [ ] T061 [US7] Test pause/resume/complete lifecycle and completed/paused action rules. Dependencies: T059.
-- [ ] T062 [US7] Test progress calculations and reached/exceeded target cases. Dependencies: T059.
-- [ ] T063 [US7] Implement SavingsGoalService validation, movement rules, lifecycle and progress. Dependencies: T060, T061, T062.
-- [ ] T064 [US7] Implement SavingsGoalsActivity coordination and Vietnamese goal/movement layouts. Dependencies: T058, T059, T063.
+- [x] T058 [US7] Test optional target date and goal input validation. Dependencies: none.
+- [x] T059 [US7] Implement SavingsGoalRepository CRUD and GoalMovement persistence/history queries using schema from T040 and the repository/database boundary from T039. Dependencies: T039, T041.
+- [x] T060 [US7] Test contributions, withdrawals, rejected over-withdrawal and contribution-history ordering. Dependencies: T059.
+- [x] T061 [US7] Test pause/resume/complete lifecycle and completed/paused action rules. Dependencies: T059.
+- [x] T062 [US7] Test progress calculations and reached/exceeded target cases. Dependencies: T059.
+- [x] T063 [US7] Implement SavingsGoalService validation, movement rules, lifecycle and progress. Dependencies: T060, T061, T062.
+- [x] T064 [US7] Implement SavingsGoalsActivity coordination and Vietnamese goal/movement layouts. Dependencies: T058, T059, T063.
 
 ## Phase 12: US8 Recurring Transactions
-- [ ] T065 [US8] Test frequency validation for daily/weekly/monthly/yearly schedules. Dependencies: none.
-- [ ] T066 [US8] Test start/end date validation and next-due/month-end rules. Dependencies: T065.
-- [ ] T067 [US8] Implement RecurringRepository CRUD and unique occurrence persistence using schema from T042 and the repository/database boundary from T039. Dependencies: T039, T043.
-- [ ] T068 [US8] Test pause/resume/delete and duplicate occurrence prevention. Dependencies: T067.
-- [ ] T069 [US8] Test idempotency, explicit confirmation, atomic transaction creation, and no automatic future-dated transactions. Dependencies: T067.
-- [ ] T070 [US8] Implement RecurrenceService validation, due calculation, confirmation and schedule advancement. Dependencies: T066, T068, T069, T067.
-- [ ] T071 [US8] Implement permission-aware local ReminderScheduler. Dependencies: T070.
-- [ ] T072 [US8] Implement RecurringTransactionsActivity and Vietnamese schedule/upcoming/due/confirmation layouts. Dependencies: T070, T071.
+- [x] T065 [US8] Test frequency validation for daily/weekly/monthly/yearly schedules. Dependencies: none.
+- [x] T066 [US8] Test start/end date validation and next-due/month-end rules. Dependencies: T065.
+- [x] T067 [US8] Implement RecurringRepository CRUD and unique occurrence persistence using schema from T042 and the repository/database boundary from T039. Dependencies: T039, T043.
+- [x] T068 [US8] Test pause/resume/delete and duplicate occurrence prevention. Dependencies: T067.
+- [x] T069 [US8] Test idempotency, explicit confirmation, atomic transaction creation, and no automatic future-dated transactions. Dependencies: T067.
+- [x] T070 [US8] Implement RecurrenceService validation, due calculation, confirmation and schedule advancement. Dependencies: T066, T068, T069, T067.
+- [x] T071 [US8] Implement permission-aware local ReminderScheduler. Dependencies: T070.
+- [x] T072 [US8] Implement RecurringTransactionsActivity and Vietnamese schedule/upcoming/due/confirmation layouts. Dependencies: T070, T071.
 
 ## Phase 13: US9 Dashboard Integration
-- [ ] T073 [US9] Implement dashboard read service combining transaction, analytics, preference budget, goal, and recurring repositories/services. Dependencies: T051, T056, T063, T070.
-- [ ] T074 [US9] Integrate dashboard read service and loading/error/empty states in DashboardActivity. Dependencies: T073.
-- [ ] T075 [US9] Implement navigation among dashboard, history, analytics, budget, goals and recurring screens. Dependencies: T052, T057, T064, T072, T074.
+- [x] T073 [US9] Implement dashboard read service combining transaction, analytics, preference budget, goal, and recurring repositories/services. Dependencies: T051, T056, T063, T070.
+- [x] T074 [US9] Integrate dashboard read service and loading/error/empty states in DashboardActivity. Dependencies: T073.
+- [x] T075 [US9] Implement navigation among dashboard, history, analytics, budget, goals and recurring screens. Dependencies: T052, T057, T064, T072, T074.
 
 ## Phase 14: Functional and integration tests
-- [ ] T076 [US5] Test AnalyticsActivity date range, type, combined filters, chart rendering and empty state. Dependencies: T052.
-- [ ] T077 [US7] Test goal screen optional date, contribution/withdrawal, ordered history, lifecycle and progress. Dependencies: T064.
-- [ ] T078 [US8] Test recurring screen validation, lifecycle, explicit confirmation and prevention of duplicate/future actual transactions. Dependencies: T072.
-- [ ] T079 [US9] Test dashboard transaction and analytics integration. Dependencies: T074, T076.
-- [ ] T080 [US9] Test dashboard budget integration and empty/error states. Dependencies: T074, T057.
-- [ ] T081 [US9] Test dashboard goal/recurring integration, navigation and refresh. Dependencies: T074, T075, T077, T078.
+- [x] T076 [US5] Test AnalyticsActivity date range, type, combined filters, chart rendering and empty state. Dependencies: T052.
+- [x] T077 [US7] Test goal screen optional date, contribution/withdrawal, ordered history, lifecycle and progress. Dependencies: T064.
+- [x] T078 [US8] Test recurring screen validation, lifecycle, explicit confirmation and prevention of duplicate/future actual transactions. Dependencies: T072.
+- [x] T079 [US9] Test dashboard transaction and analytics integration. Dependencies: T074, T076.
+- [x] T080 [US9] Test dashboard budget integration and empty/error states. Dependencies: T074, T057.
+- [x] T081 [US9] Test dashboard goal/recurring integration, navigation and refresh. Dependencies: T074, T075, T077, T078.
 
 ## Phase 15: UI/UX redesign
-- [ ] T082 [US9] Define and audit shared XML design tokens for Light Mode surfaces, coral/pink brand accent, deep navy typography, semantic green/red/amber financial states, spacing, type hierarchy, restrained card shapes/elevation, chart readability, navigation, touch targets, contrast, and interaction states; confirm original branding without Monzo assets. Dependencies: T076, T077, T078, T079, T080, T081.
-- [ ] T083 [US9] Apply the shared design system consistently to Dashboard, Analytics, Budget, Savings Goals, Recurring, Transaction History, and transaction entry/edit screens; preserve Java-bound IDs, Vietnamese copy, VND readability, responsive layouts, and all interactions. Dependencies: T082.
+- [x] T082 [US9] Define and audit shared XML design tokens for Light Mode surfaces, coral/pink brand accent, deep navy typography, semantic green/red/amber financial states, spacing, type hierarchy, restrained card shapes/elevation, chart readability, navigation, touch targets, contrast, and interaction states; confirm original branding without Monzo assets. Dependencies: T076, T077, T078, T079, T080, T081.
+- [x] T083 [US9] Apply the shared design system consistently to Dashboard, Analytics, Budget, Savings Goals, Recurring, Transaction History, and transaction entry/edit screens; preserve Java-bound IDs, Vietnamese copy, VND readability, responsive layouts, and all interactions. Dependencies: T082.
 
 ## Phase 16: Final acceptance
-- [ ] T084 Run final full-app acceptance across every screen and flow, navigation, Vietnamese/VND, offline behavior, persistence/process reopen, screen recreation, migration/legacy data preservation, all unit/integration suites, Light Mode visual consistency, accessibility/responsive checks, and assembleDebug; record in quickstart.md. Dependencies: T083.
+- [x] T084 Run final full-app acceptance across every screen and flow, navigation, Vietnamese/VND, offline behavior, persistence/process reopen, screen recreation, migration/legacy data preservation, all unit/integration suites, Light Mode visual consistency, accessibility/responsive checks, and assembleDebug; record in quickstart.md. Dependencies: T083.
 
 ### Dependency graph
 

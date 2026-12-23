@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/light_gray" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/dashboard_padding">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                style="@style/TextAppearance.PocketFlow.ScreenTitle"
+                android:text="@string/recurring_title" android:textColor="@color/navy" android:textSize="@dimen/screen_title_size" android:textStyle="bold" />
+            <Button android:id="@+id/recurringBack" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/back" android:textAllCaps="false" />
+        </LinearLayout>
+        <Button android:id="@+id/createRecurring" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:minHeight="48dp" android:backgroundTint="@color/brand_coral"
+            android:textColor="@color/white" android:text="@string/recurring_create" android:textAllCaps="false" />
+        <Button android:id="@+id/enableReminders" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/recurring_enable_reminders" android:textAllCaps="false" />
+        <TextView android:id="@+id/recurringMessage" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="8dp" android:textColor="@color/muted" />
+        <TextView android:id="@+id/recurringEmpty" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_transaction_card" android:padding="16dp" android:text="@string/recurring_empty"
+            android:textColor="@color/muted" />
+        <LinearLayout android:id="@+id/recurringList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

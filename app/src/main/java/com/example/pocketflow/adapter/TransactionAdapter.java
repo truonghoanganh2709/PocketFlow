@@ -96,7 +96,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
                 return context.getResources().getStringArray(R.array.expense_categories)[i];
             }
         }
-        return category;
+        return context.getString(R.string.category_other);
     }
 
     static final class TransactionViewHolder extends RecyclerView.ViewHolder {

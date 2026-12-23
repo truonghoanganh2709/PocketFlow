@@ -6,4 +6,11 @@
     <dimen name="dashboard_balance_text_size">24sp</dimen>
     <dimen name="dashboard_row_padding">16dp</dimen>
     <dimen name="dashboard_row_gap">10dp</dimen>
+    <dimen name="analytics_chart_bar_height">8dp</dimen>
+    <dimen name="screen_title_size">25sp</dimen>
+    <dimen name="section_title_size">18sp</dimen>
+    <dimen name="control_min_height">48dp</dimen>
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="field_corner_radius">12dp</dimen>
+    <dimen name="wide_screen_padding">28dp</dimen>
 </resources>

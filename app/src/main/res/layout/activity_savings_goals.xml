@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/light_gray" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/dashboard_padding">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/goalsTitle" android:layout_width="0dp" android:layout_height="wrap_content"
+                style="@style/TextAppearance.PocketFlow.ScreenTitle"
+                android:layout_weight="1" android:text="@string/goals_title" android:textColor="@color/navy"
+                android:textSize="@dimen/screen_title_size" android:textStyle="bold" />
+            <Button android:id="@+id/goalsBack" android:layout_width="wrap_content" android:layout_height="48dp"
+                android:text="@string/back" android:textAllCaps="false" />
+        </LinearLayout>
+        <Button android:id="@+id/createGoal" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:minHeight="48dp" android:backgroundTint="@color/brand_coral"
+            android:textColor="@color/white" android:text="@string/goal_create"
+            android:textAllCaps="false" />
+        <TextView android:id="@+id/goalsEmpty" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_transaction_card" android:padding="16dp"
+            android:text="@string/goals_empty" android:textColor="@color/muted" />
+        <LinearLayout android:id="@+id/goalsList" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

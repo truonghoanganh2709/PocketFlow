@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="navy">#FF0A2540</color>
-    <color name="emerald">#FF0F9D6E</color>
+    <color name="brand_coral">#FFC72C4D</color>
+    <color name="emerald">#FF087A51</color>
     <color name="white">#FFFFFFFF</color>
     <color name="light_gray">#FFF4F6F8</color>
+    <color name="surface">#FFFFFFFF</color>
     <color name="muted">#FF667085</color>
     <color name="border">#FFE1E7EC</color>
     <color name="danger">#FFD92D20</color>
+    <color name="amber">#FF9A5B00</color>
 </resources>

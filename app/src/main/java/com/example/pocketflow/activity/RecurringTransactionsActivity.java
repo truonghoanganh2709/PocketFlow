@@ -1,0 +1,43 @@
+package com.example.pocketflow.activity;
+
+import android.Manifest;
+import android.app.AlertDialog;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import com.example.pocketflow.R;
+import com.example.pocketflow.business.RecurrenceService;
+import com.example.pocketflow.business.ReminderScheduler;
+import com.example.pocketflow.model.RecurringSchedule;
+import com.example.pocketflow.repository.RecurringRepository;
+import java.time.LocalDate;
+import java.util.ArrayList;
+
+/** Manages local recurring templates and explicit due occurrence decisions. */
+public class RecurringTransactionsActivity extends AppCompatActivity {
+    private static final String[] TYPE_KEYS={"INCOME","EXPENSE"};
+    private static final String[] FREQUENCIES={"DAILY","WEEKLY","MONTHLY","YEARLY"};
+    private static final String[] INCOME_KEYS={"Salary","Bonus","Investment","Other income"};
+    private static final String[] EXPENSE_KEYS={"Food","Transportation","Shopping","Entertainment","Bills","Healthcare","Education","Other expenses"};
+    private RecurringRepository repository; private RecurrenceService service; private LinearLayout list; private TextView message;
+    @Override protected void onCreate(Bundle state){super.onCreate(state);setContentView(R.layout.activity_recurring_transactions);repository=new RecurringRepository(this);service=new RecurrenceService(repository);list=findViewById(R.id.recurringList);message=findViewById(R.id.recurringMessage);findViewById(R.id.recurringBack).setOnClickListener(v->finish());findViewById(R.id.createRecurring).setOnClickListener(v->showEditor());findViewById(R.id.enableReminders).setOnClickListener(v->requestReminderPermission());render();}
+    private void render(){list.removeAllViews();ArrayList<RecurringSchedule> schedules=service.getSchedules();findViewById(R.id.recurringEmpty).setVisibility(schedules.isEmpty()?View.VISIBLE:View.GONE);for(RecurringSchedule s:schedules){LinearLayout card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);int pad=getResources().getDimensionPixelSize(R.dimen.dashboard_row_padding);card.setPadding(pad,pad,pad,pad);card.setBackground(ContextCompat.getDrawable(this,R.drawable.bg_transaction_card));LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.topMargin=getResources().getDimensionPixelSize(R.dimen.dashboard_row_gap);TextView title=new TextView(this);title.setText(s.getDescription());title.setTextColor(ContextCompat.getColor(this,R.color.navy));title.setTextSize(18);title.setTypeface(null,1);card.addView(title);boolean due=service.isDue(s,LocalDate.now());TextView details=new TextView(this);details.setText(getString(R.string.recurring_summary,s.getAmount(),frequencyLabel(s.getFrequency()),s.getNextDueDate(),due?getString(R.string.recurring_due):getString(R.string.recurring_upcoming)));details.setTextColor(ContextCompat.getColor(this,R.color.muted));card.addView(details);if(due)addButton(card,getString(R.string.recurring_confirm),()->confirm(s));if(due)addButton(card,getString(R.string.recurring_skip),()->{if(service.skip(s.getId(),LocalDate.parse(s.getNextDueDate())))render();});if(RecurringSchedule.ACTIVE.equals(s.getStatus()))addButton(card,getString(R.string.recurring_pause),()->{ReminderScheduler.cancel(this,s.getId());if(service.pause(s.getId()))render();});else addButton(card,getString(R.string.recurring_resume),()->{if(service.resume(s.getId())){ReminderScheduler.schedule(this,repository.get(s.getId()));render();}});addButton(card,getString(R.string.recurring_delete),()->new AlertDialog.Builder(this).setMessage(R.string.recurring_delete_confirm).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.delete,(d,w)->{ReminderScheduler.cancel(this,s.getId());if(service.delete(s.getId()))render();}).show());if(RecurringSchedule.ACTIVE.equals(s.getStatus())&&!ReminderScheduler.schedule(this,s))message.setText(R.string.recurring_permission_needed);list.addView(card,params);}}
+    private String frequencyLabel(String frequency){int index=java.util.Arrays.asList(FREQUENCIES).indexOf(frequency);return getResources().getStringArray(R.array.recurring_frequencies)[Math.max(index,0)];}
+    private void addButton(LinearLayout card,String label,Runnable action){android.widget.Button button=new android.widget.Button(this);button.setText(label);button.setAllCaps(false);button.setMinHeight(48);button.setOnClickListener(v->action.run());card.addView(button);}
+    private void showEditor(){View view=getLayoutInflater().inflate(R.layout.dialog_recurring_schedule,null);EditText description=view.findViewById(R.id.recurringDescription),amount=view.findViewById(R.id.recurringAmount),interval=view.findViewById(R.id.recurringInterval),start=view.findViewById(R.id.recurringStartDate),end=view.findViewById(R.id.recurringEndDate);Spinner type=view.findViewById(R.id.recurringType),category=view.findViewById(R.id.recurringCategory),frequency=view.findViewById(R.id.recurringFrequency);String[] typeLabels=getResources().getStringArray(R.array.transaction_types);type.setAdapter(adapter(typeLabels));frequency.setAdapter(adapter(getResources().getStringArray(R.array.recurring_frequencies)));category.setAdapter(adapter(getResources().getStringArray(R.array.income_categories)));type.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){@Override public void onItemSelected(android.widget.AdapterView<?> p,View v,int position,long id){category.setAdapter(adapter(getResources().getStringArray(position==0?R.array.income_categories:R.array.expense_categories)));}@Override public void onNothingSelected(android.widget.AdapterView<?> p){}});start.setText(LocalDate.now().toString());interval.setText("1");new AlertDialog.Builder(this).setTitle(R.string.recurring_create).setView(view).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.save,(d,w)->{long value;int every;try{value=Long.parseLong(amount.getText().toString().trim());every=Integer.parseInt(interval.getText().toString().trim());}catch(NumberFormatException invalid){showFailure();return;}String typeKey=TYPE_KEYS[type.getSelectedItemPosition()];String categoryKey=(typeKey.equals("INCOME")?INCOME_KEYS:EXPENSE_KEYS)[category.getSelectedItemPosition()];String frequencyKey=FREQUENCIES[frequency.getSelectedItemPosition()];String endDate=end.getText().toString().trim();long id=service.create(description.getText().toString(),value,typeKey,categoryKey,frequencyKey,every,start.getText().toString().trim(),endDate.isEmpty()?null:endDate);if(id>0){RecurringSchedule created=repository.get(id);if(!ReminderScheduler.schedule(this,created))message.setText(R.string.recurring_permission_needed);render();}else showFailure();}).show();}
+    private ArrayAdapter<String> adapter(String[] values){return new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,values);}
+    private void confirm(RecurringSchedule s){new AlertDialog.Builder(this).setMessage(getString(R.string.recurring_confirm_message,s.getDescription())).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.recurring_confirm,(d,w)->{long id=service.confirm(s.getId(),LocalDate.parse(s.getNextDueDate()));if(id>0){Toast.makeText(this,R.string.recurring_confirmed,Toast.LENGTH_SHORT).show();render();}else showFailure();}).show();}
+    private void showFailure(){message.setText(R.string.recurring_validation_error);Toast.makeText(this,R.string.recurring_validation_error,Toast.LENGTH_LONG).show();}
+    private void requestReminderPermission(){if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},7);else{for(RecurringSchedule s:service.getSchedules())ReminderScheduler.schedule(this,s);message.setText(R.string.recurring_reminders_enabled);}}
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] results){super.onRequestPermissionsResult(requestCode,permissions,results);if(requestCode==7){if(results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED){for(RecurringSchedule s:service.getSchedules())ReminderScheduler.schedule(this,s);message.setText(R.string.recurring_reminders_enabled);}else message.setText(R.string.recurring_permission_needed);}}
+    @Override protected void onDestroy(){repository.close();super.onDestroy();}
+}

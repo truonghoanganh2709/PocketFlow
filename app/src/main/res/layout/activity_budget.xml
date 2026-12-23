@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/light_gray" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/dashboard_padding">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                style="@style/TextAppearance.PocketFlow.ScreenTitle"
+                android:layout_weight="1" android:text="@string/budget_screen_title"
+                android:textColor="@color/navy" android:textSize="@dimen/screen_title_size" android:textStyle="bold" />
+            <Button android:id="@+id/budgetBack" android:layout_width="wrap_content"
+                android:layout_height="48dp" android:text="@string/back" android:textAllCaps="false" />
+        </LinearLayout>
+        <TextView android:id="@+id/budgetMonth" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:paddingTop="12dp" android:textColor="@color/muted" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/TextAppearance.PocketFlow.SectionTitle"
+            android:paddingTop="16dp" android:text="@string/budget_total_scope"
+            android:textColor="@color/navy" android:textSize="@dimen/section_title_size" android:textStyle="bold" />
+        <EditText android:id="@+id/budgetTotalInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/budget_input_hint"
+            android:inputType="number" android:minHeight="48dp" />
+        <TextView android:id="@+id/budgetTotalStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="12dp" android:textColor="@color/navy" />
+        <TextView android:id="@+id/budgetThresholdLabel" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/navy" />
+        <SeekBar android:id="@+id/budgetThreshold" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:max="99" android:progress="79" />
+        <Button android:id="@+id/saveTotalBudget" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp"
+            android:backgroundTint="@color/brand_coral" android:textColor="@color/white"
+            android:text="@string/save_budget" android:textAllCaps="false" />
+        <Button android:id="@+id/deleteTotalBudget" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/delete_budget" android:textAllCaps="false" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/TextAppearance.PocketFlow.SectionTitle"
+            android:paddingTop="20dp" android:text="@string/budget_category_scope"
+            android:textColor="@color/navy" android:textSize="@dimen/section_title_size" android:textStyle="bold" />
+        <Spinner android:id="@+id/budgetCategory" android:layout_width="match_parent"
+            android:layout_height="48dp" />
+        <EditText android:id="@+id/budgetCategoryInput" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="@string/budget_input_hint"
+            android:inputType="number" android:minHeight="48dp" />
+        <TextView android:id="@+id/budgetCategoryStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="12dp" android:textColor="@color/navy" />
+        <TextView android:id="@+id/budgetCategoryThresholdLabel" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textColor="@color/navy" />
+        <SeekBar android:id="@+id/budgetCategoryThreshold" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:max="99" android:progress="79" />
+        <Button android:id="@+id/saveCategoryBudget" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp"
+            android:backgroundTint="@color/brand_coral" android:textColor="@color/white"
+            android:text="@string/save_category_budget" android:textAllCaps="false" />
+        <Button android:id="@+id/deleteCategoryBudget" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/delete_category_budget" android:textAllCaps="false" />
+        <TextView android:id="@+id/budgetMessage" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="12dp" android:textColor="@color/navy" />
+    </LinearLayout>
+</ScrollView>

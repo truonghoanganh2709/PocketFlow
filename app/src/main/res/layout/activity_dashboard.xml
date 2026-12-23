@@ -14,9 +14,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            style="@style/TextAppearance.PocketFlow.ScreenTitle"
             android:text="@string/dashboard_title"
             android:textColor="@color/navy"
-            android:textSize="28sp"
+            android:textSize="@dimen/screen_title_size"
             android:textStyle="bold" />
 
         <TextView
@@ -33,7 +34,7 @@
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:layout_marginTop="14dp"
-            android:backgroundTint="@color/emerald"
+            android:backgroundTint="@color/brand_coral"
             android:text="@string/add_transaction"
             android:textAllCaps="false"
             android:textColor="@color/white"
@@ -50,6 +51,13 @@
             android:textColor="@color/navy"
             android:textStyle="bold" />
 
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:orientation="horizontal">
+            <Button android:id="@+id/analyticsButton" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:text="@string/open_analytics" android:textAllCaps="false" />
+            <Button android:id="@+id/budgetButton" android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:text="@string/open_budgets" android:textAllCaps="false" />
+        </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -181,12 +189,31 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="@color/emerald"
+            android:backgroundTint="@color/brand_coral"
                 android:text="@string/save_budget"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textStyle="bold" />
         </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dashboard_section_spacing" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                style="@style/TextAppearance.PocketFlow.SectionTitle" android:text="@string/dashboard_goals_title" />
+            <Button android:id="@+id/goalsButton" android:layout_width="wrap_content" android:layout_height="48dp"
+                android:text="@string/open_goals" android:textAllCaps="false" />
+        </LinearLayout>
+        <TextView android:id="@+id/dashboardGoalsSummary" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="8dp" android:paddingBottom="8dp" android:text="@string/dashboard_no_goals" android:textColor="@color/muted" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                style="@style/TextAppearance.PocketFlow.SectionTitle" android:text="@string/dashboard_recurring_title" />
+            <Button android:id="@+id/recurringButton" android:layout_width="wrap_content" android:layout_height="48dp"
+                android:text="@string/open_recurring" android:textAllCaps="false" />
+        </LinearLayout>
+        <TextView android:id="@+id/dashboardRecurringSummary" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="8dp" android:paddingBottom="8dp" android:text="@string/dashboard_no_recurring" android:textColor="@color/muted" />
 
         <TextView
             android:layout_width="wrap_content"

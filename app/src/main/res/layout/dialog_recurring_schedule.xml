@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <EditText android:id="@+id/recurringDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/description" android:inputType="textCapSentences" android:minHeight="48dp" />
+    <EditText android:id="@+id/recurringAmount" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/amount" android:inputType="number" android:minHeight="48dp" />
+    <Spinner android:id="@+id/recurringType" android:layout_width="match_parent" android:layout_height="48dp" />
+    <Spinner android:id="@+id/recurringCategory" android:layout_width="match_parent" android:layout_height="48dp" />
+    <Spinner android:id="@+id/recurringFrequency" android:layout_width="match_parent" android:layout_height="48dp" />
+    <EditText android:id="@+id/recurringInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/recurring_interval" android:inputType="number" android:minHeight="48dp" />
+    <EditText android:id="@+id/recurringStartDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/recurring_start_date" android:inputType="text" android:minHeight="48dp" />
+    <EditText android:id="@+id/recurringEndDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/recurring_end_date_optional" android:inputType="text" android:minHeight="48dp" />
+</LinearLayout>

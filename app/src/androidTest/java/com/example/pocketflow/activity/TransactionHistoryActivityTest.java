@@ -7,9 +7,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.example.pocketflow.R;
 import com.example.pocketflow.adapter.TransactionAdapter;
-import com.example.pocketflow.database.TransactionDatabaseHelper;
 import com.example.pocketflow.model.Transaction;
 import com.example.pocketflow.preferences.FinancePreferences;
+import com.example.pocketflow.repository.TransactionRepository;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -52,7 +52,7 @@ public class TransactionHistoryActivityTest {
     }
 
     private void seedTransactions(Transaction... transactions) {
-        TransactionDatabaseHelper helper = new TransactionDatabaseHelper(context());
+        TransactionRepository helper = new TransactionRepository(context());
         try {
             for (Transaction transaction : transactions) {
                 helper.insert(transaction);

@@ -134,6 +134,57 @@ public class FinancePreferencesTest {
         assertEquals(Long.valueOf(1000000L), preferences.getMonthlyBudget("2026-12"));
     }
 
+    @Test
+    public void categoryBudgetsUseDistinctKeysAndRemainIsolatedByMonthAndScope() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+        assertEquals("monthly_category_budget_2026-12_food",
+                FinancePreferences.categoryBudgetPreferenceKey("2026-12", "Food"));
+        assertNull(preferences.getMonthlyCategoryBudget("2026-12", "Food"));
+        assertFalse(preferences.hasMonthlyCategoryBudget("2026-12", "Food"));
+
+        assertTrue(preferences.setMonthlyBudget("2026-12", 900000L));
+        assertTrue(preferences.setMonthlyCategoryBudget("2026-12", "Food", 0L));
+        assertTrue(preferences.setMonthlyCategoryBudget("2026-12", "Bills", 250000L));
+        assertTrue(preferences.setMonthlyCategoryBudget("2027-01", "Food", 400000L));
+
+        FinancePreferences reopened = new FinancePreferences(storage);
+        assertEquals(Long.valueOf(900000L), reopened.getMonthlyBudget("2026-12"));
+        assertEquals(Long.valueOf(0L), reopened.getMonthlyCategoryBudget("2026-12", "Food"));
+        assertTrue(reopened.hasMonthlyCategoryBudget("2026-12", "Food"));
+        assertEquals(Long.valueOf(250000L), reopened.getMonthlyCategoryBudget("2026-12", "Bills"));
+        assertEquals(Long.valueOf(400000L), reopened.getMonthlyCategoryBudget("2027-01", "Food"));
+        assertNull(reopened.getMonthlyCategoryBudget("2027-01", "Bills"));
+        assertEquals(Long.valueOf(0L), reopened.getMonthlyCategoryBudget("2026-12", "Food"));
+    }
+
+    @Test
+    public void rejectsInvalidCategoryBudgetWithoutChangingStoredValue() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+        assertTrue(preferences.setMonthlyCategoryBudget("2026-12", "Food", 100000L));
+        assertFalse(preferences.setMonthlyCategoryBudget("2026-12", "Income", 50000L));
+        assertFalse(preferences.setMonthlyCategoryBudget("2026-13", "Food", 50000L));
+        assertFalse(preferences.setMonthlyCategoryBudget("2026-12", "Food", -1L));
+        assertEquals(Long.valueOf(100000L), preferences.getMonthlyCategoryBudget("2026-12", "Food"));
+    }
+
+    @Test
+    public void warningThresholdsDefaultToEightyAndAreScopedByMonthAndCategory() {
+        FakeSharedPreferences storage = new FakeSharedPreferences();
+        FinancePreferences preferences = new FinancePreferences(storage);
+        assertEquals(80, preferences.getBudgetWarningThreshold("2026-12", null));
+        assertTrue(preferences.setBudgetWarningThreshold("2026-12", null, 90));
+        assertTrue(preferences.setBudgetWarningThreshold("2026-12", "Food", 60));
+        assertEquals(90, preferences.getBudgetWarningThreshold("2026-12", null));
+        assertEquals(60, preferences.getBudgetWarningThreshold("2026-12", "Food"));
+        assertEquals(80, preferences.getBudgetWarningThreshold("2027-01", null));
+        assertFalse(preferences.setBudgetWarningThreshold("2026-12", null, 0));
+        assertFalse(preferences.setBudgetWarningThreshold("2026-12", null, 101));
+        assertFalse(preferences.setBudgetWarningThreshold("2026-12", "Unknown", 50));
+        assertEquals(90, preferences.getBudgetWarningThreshold("2026-12", null));
+    }
+
     private static final class FakeSharedPreferences implements SharedPreferences {
         final Map<String, Object> values = new HashMap<>();
         boolean commitResult = true;

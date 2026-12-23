@@ -26,11 +26,24 @@ Apply the constitution’s original, Monzo-inspired Premium Fintech direction on
 
 ### SQLite schema and safe migration
 
-The current `TransactionDatabaseHelper` is schema version 1 and creates the six-column `transactions` table. Its current `onUpgrade()` is a no-op after removal of the former drop/recreate behavior; no schema change is needed for version 1. Do not bump the database version merely to add planning documents, budgets, or calculated values. Budget uses SharedPreferences and has no SQLite migration.
+The current `TransactionDatabaseHelper` is schema version 1. The exact v1 definition is:
+
+```sql
+CREATE TABLE transactions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  description TEXT NOT NULL,
+  amount INTEGER NOT NULL,
+  type TEXT NOT NULL,
+  category TEXT NOT NULL,
+  date TEXT NOT NULL
+)
+```
+
+The table has no secondary indexes or foreign keys in v1. Its stable column order is `id`, `description`, `amount`, `type`, `category`, `date`; dates use the existing `YYYY-MM-DD` local-day text representation, and amounts are integer VND. The v1 database version is 1. Its current `onUpgrade()` is a no-op after removal of the former drop/recreate behavior; no schema change is needed for version 1. Do not bump the database version merely to add planning documents, budgets, or calculated values. Budget uses SharedPreferences and has no SQLite migration.
 
 Before any new SQLite entity is introduced, document the v1 schema and non-destructive upgrade contract, then complete the first concrete additive migration. Its integration test creates a realistic version-1 fixture, applies the implemented migration, checks transaction preservation and new constraints, and induces a failure to verify transactional rollback. Only after that test passes may the recurring migration be implemented and its corresponding integration test run. Migration implementation must precede its test; the next migration must depend on the prior migration test. No concurrent changes to TransactionDatabaseHelper. Increase version only with concrete DDL. Implement ordered `if (oldVersion < N)` migration steps using additive `CREATE TABLE`/`ALTER TABLE` statements, preserving existing table and row values. Never call `DROP TABLE` on user data. Run all multi-step upgrades in SQLiteOpenHelper’s upgrade transaction and allow exceptions to roll back rather than swallowing failures. Preserve transaction column names, constraints, IDs, date representation, and CRUD behavior. Add indexes and foreign-key constraints deliberately, with `PRAGMA foreign_keys` behavior documented and tested; prefer restrictive/cascade rules only for newly defined owned rows and never cascade-delete transactions unintentionally.
 
-Migration tests must create a realistic version-1 database with multiple transactions, force each supported upgrade path, and verify all six transaction fields, IDs, counts, transaction-repository CRUD usability after migration, and new-table constraints. Also test rollback on an induced migration failure and reopening after upgrade. Before release, advise a user-visible local backup/export or app-private database copy before a schema-changing release; do not overwrite/restore automatically. Keep SQLite atomic rollback as the primary recovery mechanism, and document that uninstall/device loss is outside local database recovery.
+Migration tests must create a realistic version-1 database with multiple transactions, force each supported upgrade path, and verify all six transaction fields, IDs, counts, transaction-repository CRUD usability after migration, and new-table constraints. Also test rollback on an induced migration failure and reopening after upgrade. Implement each upgrade with additive DDL inside SQLiteOpenHelper's transaction. On failure, propagate the exception so SQLite rolls back all DDL and data changes; do not catch and continue with a partial schema. Before release, advise users to export or make an app-private copy of the database before a schema-changing release; do not overwrite or restore automatically. Keep SQLite atomic rollback as the primary recovery mechanism, and document that uninstall/device loss is outside local database recovery. Any backup/restore UX remains an explicit future feature and must not be implied by this migration guidance.
 
 ### Calculations and rules
 

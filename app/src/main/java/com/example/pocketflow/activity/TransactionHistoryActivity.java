@@ -15,16 +15,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.pocketflow.R;
 import com.example.pocketflow.adapter.TransactionAdapter;
 import com.example.pocketflow.business.FinanceCalculator;
-import com.example.pocketflow.database.TransactionDatabaseHelper;
 import com.example.pocketflow.model.Transaction;
 import com.example.pocketflow.preferences.FinancePreferences;
+import com.example.pocketflow.repository.TransactionRepository;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import java.util.ArrayList;
 
 /** Displays all transactions newest first with a persisted type filter. */
 public class TransactionHistoryActivity extends AppCompatActivity {
-    private TransactionDatabaseHelper database;
+    private TransactionRepository transactions;
     private FinancePreferences preferences;
     private TransactionAdapter adapter;
     private MaterialButtonToggleGroup filterGroup;
@@ -42,7 +42,7 @@ public class TransactionHistoryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transaction_history);
 
-        database = new TransactionDatabaseHelper(this);
+        transactions = new TransactionRepository(this);
         preferences = new FinancePreferences(this);
         filterGroup = findViewById(R.id.historyFilterGroup);
         filterAllButton = findViewById(R.id.filterAllButton);
@@ -121,7 +121,7 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
     private void loadAndRenderTransactions() {
         try {
-            ArrayList<Transaction> ordered = FinanceCalculator.newestFirst(database.getAll());
+            ArrayList<Transaction> ordered = FinanceCalculator.newestFirst(transactions.getAll());
             ArrayList<Transaction> filtered = FinanceCalculator.filterByType(ordered, selectedFilter);
             adapter.submitTransactions(filtered);
             if (filtered.isEmpty()) {
@@ -178,7 +178,7 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        database.close();
+        transactions.close();
         super.onDestroy();
     }
 }

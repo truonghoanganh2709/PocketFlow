@@ -13,8 +13,9 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import com.example.pocketflow.R;
+import com.example.pocketflow.business.DashboardReadService;
+import com.example.pocketflow.business.BudgetService;
 import com.example.pocketflow.business.FinanceCalculator;
-import com.example.pocketflow.database.TransactionDatabaseHelper;
 import com.example.pocketflow.model.Transaction;
 import com.example.pocketflow.preferences.FinancePreferences;
 import java.text.NumberFormat;
@@ -26,7 +27,7 @@ import java.util.Map;
 public class DashboardActivity extends AppCompatActivity {
     public static final String EXTRA_CURRENT_MONTH = "current_month";
 
-    private TransactionDatabaseHelper database;
+    private DashboardReadService dashboardReads;
     private FinancePreferences preferences;
     private LinearLayout transactionList;
     private LinearLayout categoryList;
@@ -42,13 +43,15 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView budgetStatusText;
     private EditText budgetInput;
     private TextView budgetErrorText;
+    private TextView goalsSummary;
+    private TextView recurringSummary;
     private ActivityResultLauncher<Intent> transactionEditor;
     private ActivityResultLauncher<Intent> historyLauncher;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_dashboard);
-        database = new TransactionDatabaseHelper(this);
+        dashboardReads = new DashboardReadService(this);
         preferences = new FinancePreferences(this);
         monthLabel = findViewById(R.id.monthLabel);
         transactionList = findViewById(R.id.transactionList);
@@ -64,6 +67,8 @@ public class DashboardActivity extends AppCompatActivity {
         budgetStatusText = findViewById(R.id.budgetStatusText);
         budgetInput = findViewById(R.id.budgetInput);
         budgetErrorText = findViewById(R.id.budgetErrorText);
+        goalsSummary = findViewById(R.id.dashboardGoalsSummary);
+        recurringSummary = findViewById(R.id.dashboardRecurringSummary);
 
         transactionEditor = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             if (result.getResultCode() == RESULT_OK) renderDashboard();
@@ -75,6 +80,10 @@ public class DashboardActivity extends AppCompatActivity {
         findViewById(R.id.historyButton).setOnClickListener(v ->
                 historyLauncher.launch(new Intent(this, TransactionHistoryActivity.class)));
         findViewById(R.id.saveBudgetButton).setOnClickListener(v -> saveCurrentMonthBudget());
+        findViewById(R.id.analyticsButton).setOnClickListener(v -> startActivity(new Intent(this, AnalyticsActivity.class)));
+        findViewById(R.id.budgetButton).setOnClickListener(v -> startActivity(new Intent(this, BudgetActivity.class)));
+        findViewById(R.id.goalsButton).setOnClickListener(v -> startActivity(new Intent(this, SavingsGoalsActivity.class)));
+        findViewById(R.id.recurringButton).setOnClickListener(v -> startActivity(new Intent(this, RecurringTransactionsActivity.class)));
     }
 
     @Override protected void onResume() {
@@ -100,16 +109,19 @@ public class DashboardActivity extends AppCompatActivity {
         NumberFormat money = NumberFormat.getCurrencyInstance(new Locale("vi", "VN"));
         money.setMaximumFractionDigits(0);
         try {
-            ArrayList<Transaction> transactions = database.getAll();
-            FinanceCalculator.MonthlySummary summary = FinanceCalculator.summarize(transactions, currentMonth);
+            DashboardReadService.Snapshot snapshot = dashboardReads.read(currentMonth);
+            ArrayList<Transaction> allTransactions = snapshot.getTransactions();
+            FinanceCalculator.MonthlySummary summary = snapshot.getFinance();
 
             incomeTotal.setText(money.format(summary.getIncomeTotal()));
             expenseTotal.setText(money.format(summary.getExpenseTotal()));
             balanceTotal.setText(money.format(summary.getBalance()));
-            renderBudget(currentMonth, summary.getExpenseTotal(), money);
+            renderBudget(currentMonth, summary.getExpenseTotal(), money, snapshot.getBudget());
+            renderGoals(snapshot);
+            renderRecurring(snapshot);
             renderLargestExpense(summary.getLargestExpense(), money);
             renderCategories(summary.getExpenseTotalsByCategory(), money);
-            renderRecentTransactions(FinanceCalculator.newestFirst(transactions), money);
+            renderRecentTransactions(FinanceCalculator.newestFirst(allTransactions), money);
         } catch (RuntimeException exception) {
             renderBudgetStorageState(currentMonth, money);
             transactionList.removeAllViews();
@@ -121,10 +133,13 @@ public class DashboardActivity extends AppCompatActivity {
             categoryEmpty.setText(R.string.storage_error);
             categoryEmpty.setVisibility(View.VISIBLE);
             largestExpense.setText(R.string.storage_error);
+            goalsSummary.setText(R.string.storage_error);
+            recurringSummary.setText(R.string.storage_error);
         }
     }
 
-    private void renderBudget(YearMonth currentMonth, long currentMonthExpense, NumberFormat money) {
+    private void renderBudget(YearMonth currentMonth, long currentMonthExpense, NumberFormat money,
+            BudgetService.Status status) {
         Long budget = preferences.getMonthlyBudget(currentMonth);
         if (budget == null) {
             budgetAmountText.setText(R.string.budget_unset);
@@ -145,6 +160,38 @@ public class DashboardActivity extends AppCompatActivity {
             remainingBudgetText.setTextColor(getColor(R.color.emerald));
             budgetStatusText.setVisibility(View.GONE);
         }
+        if (status.getAlert() == BudgetService.Alert.WARNING) {
+            budgetStatusText.setText(getString(R.string.budget_warning_dashboard, status.getThreshold()));
+            budgetStatusText.setTextColor(getColor(R.color.amber));
+            budgetStatusText.setVisibility(View.VISIBLE);
+        } else if (status.getAlert() == BudgetService.Alert.EXCEEDED) {
+            budgetStatusText.setTextColor(getColor(R.color.danger));
+        }
+    }
+
+    private void renderGoals(DashboardReadService.Snapshot snapshot) {
+        if (snapshot.getGoals().isEmpty()) { goalsSummary.setText(R.string.dashboard_no_goals); return; }
+        StringBuilder text = new StringBuilder();
+        int count = Math.min(3, snapshot.getGoals().size());
+        for (int i = 0; i < count; i++) {
+            DashboardReadService.GoalSummary item = snapshot.getGoals().get(i);
+            text.append(item.getGoal().getName()).append(" · ")
+                    .append(String.format(Locale.getDefault(), "%.0f%%", item.getProgress().getPercent()));
+            if (i + 1 < count) text.append('\n');
+        }
+        goalsSummary.setText(text.toString());
+    }
+
+    private void renderRecurring(DashboardReadService.Snapshot snapshot) {
+        if (snapshot.getRecurring().isEmpty()) { recurringSummary.setText(R.string.dashboard_no_recurring); return; }
+        StringBuilder text = new StringBuilder();
+        int count = Math.min(3, snapshot.getRecurring().size());
+        for (int i = 0; i < count; i++) {
+            com.example.pocketflow.model.RecurringSchedule schedule = snapshot.getRecurring().get(i);
+            text.append(schedule.getDescription()).append(" · ").append(schedule.getNextDueDate());
+            if (i + 1 < count) text.append('\n');
+        }
+        recurringSummary.setText(text.toString());
     }
 
     private void renderBudgetStorageState(YearMonth currentMonth, NumberFormat money) {
@@ -262,7 +309,7 @@ public class DashboardActivity extends AppCompatActivity {
         for (int i = 0; i < keys.length; i++) {
             if (keys[i].equals(category)) return values[i];
         }
-        return category;
+        return getString(R.string.category_other);
     }
 
     private void openTransactionEditor(long transactionId) {
@@ -272,7 +319,7 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     @Override protected void onDestroy() {
-        database.close();
+        dashboardReads.close();
         super.onDestroy();
     }
 }
