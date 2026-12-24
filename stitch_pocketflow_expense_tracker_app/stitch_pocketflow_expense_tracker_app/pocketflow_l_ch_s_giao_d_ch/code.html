@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="vi" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PocketFlow — Lịch sử giao dịch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'income': '#22C55E',
+        'expense': '#EF4444',
+        'cat-food': '#3B82F6',
+        'cat-transport': '#22C55E',
+        'cat-shopping': '#F97316',
+        'cat-entertainment': '#A855F7',
+        'cat-bills': '#EAB308',
+        'light-primary': '#006E2F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#22C55E',
+        'light-on-primary-container': '#003915',
+        'light-secondary': '#2F6A3C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AFEFB4',
+        'light-on-secondary-container': '#145126',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7F6',
+        'light-on-background': '#111315',
+        'light-surface': '#F5F7F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF0EE',
+        'light-surface-container': '#E6EAE8',
+        'light-surface-container-high': '#DFE4E1',
+        'light-on-surface': '#111315',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#D1D5DB',
+        'dark-primary': '#4BE277',
+        'dark-on-primary': '#003915',
+        'dark-primary-container': '#22C55E',
+        'dark-on-primary-container': '#002109',
+        'dark-secondary': '#96D59D',
+        'dark-on-secondary': '#003915',
+        'dark-secondary-container': '#163821',
+        'dark-on-secondary-container': '#89C78F',
+        'dark-error': '#F87171',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#4C1D1D',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0D0E',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#0B0D0E',
+        'dark-surface-container-lowest': '#08090A',
+        'dark-surface-container-low': '#14171A',
+        'dark-surface-container': '#1B1F24',
+        'dark-surface-container-high': '#23282E',
+        'dark-on-surface': '#F3F4F6',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#272C33',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface pb-36" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 flex items-center justify-between px-page-margin py-3 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <button id="btn-toggle-filter-info" type="button" aria-label="Lọc nâng cao" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">filter_list</span>
+      </button>
+
+      <h1 class="font-headline text-headline-sm">
+        <span data-design-text-token="headline-sm" class="text-light-on-surface dark:text-dark-on-surface">Lịch sử giao dịch</span>
+      </h1>
+
+      <button id="btn-toggle-search" type="button" aria-label="Tìm kiếm giao dịch" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-page-margin pt-gutter-md">
+
+      <!-- Search Bar (Hidden by default) -->
+      <div id="search-container" hidden>
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="sr-only">Tìm kiếm theo tên giao dịch</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant material-symbols-outlined text-[20px]">search</span>
+            <input id="search-input" type="search" placeholder="Tìm tên giao dịch hoặc danh mục..." class="w-full pl-11 pr-gutter-md py-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </div>
+        </label>
+      </div>
+
+      <!-- Segmented Filter Tabs (Tất cả / Thu nhập / Chi tiêu) with Persistence -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="Bộ lọc giao dịch" class="grid grid-cols-3 p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+          <button role="tab" id="tab-all" data-filter="all" aria-selected="true" tabindex="0" class="filter-tab py-2 px-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Tất cả</span>
+          </button>
+          <button role="tab" id="tab-income" data-filter="income" aria-selected="false" tabindex="-1" class="filter-tab py-2 px-3 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span data-design-text-token="label-lg">Thu nhập</span>
+          </button>
+          <button role="tab" id="tab-expense" data-filter="expense" aria-selected="false" tabindex="-1" class="filter-tab py-2 px-3 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span data-design-text-token="label-lg">Chi tiêu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Transaction Groups (RecyclerView + TransactionAdapter simulation) -->
+      <div id="transaction-list" class="flex flex-col gap-gutter-lg">
+        <!-- Populated & filtered cleanly; initial static groups ensure immediate first-paint -->
+        <!-- Group: Hôm nay -->
+        <section class="tx-group flex flex-col gap-gutter-sm" data-group="Hôm nay">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Hôm nay</h2>
+            <span data-design-text-token="label-lg" class="group-total font-label text-label-lg text-expense tabular-nums">-1.041.500 ₫</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" data-tx-id="1" data-tx-type="expense" data-tx-amount="854000" data-tx-title="Siêu thị WinMart" data-tx-category="Mua sắm" data-tx-time="Hôm nay, 10:30" data-tx-note="Thực phẩm tươi sống và đồ gia dụng tuần này" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tx-item w-full text-left p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-cat-transport/20 text-cat-transport flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+                </span>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Siêu thị WinMart</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10:30</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-expense tabular-nums shrink-0">-854.000 ₫</span>
+            </button>
+
+            <button type="button" data-tx-id="2" data-tx-type="expense" data-tx-amount="187500" data-tx-title="GrabCar đi làm" data-tx-category="Di chuyển" data-tx-time="Hôm nay, 08:15" data-tx-note="Di chuyển từ nhà đến văn phòng" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tx-item w-full text-left p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-cat-food/20 text-cat-food flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+                </span>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">GrabCar đi làm</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">08:15</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-expense tabular-nums shrink-0">-187.500 ₫</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Group: Hôm qua -->
+        <section class="tx-group flex flex-col gap-gutter-sm" data-group="Hôm qua">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Hôm qua</h2>
+            <span data-design-text-token="label-lg" class="group-total font-label text-label-lg text-expense tabular-nums">-1.265.000 ₫</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" data-tx-id="3" data-tx-type="expense" data-tx-amount="65000" data-tx-title="Cà phê Highlands" data-tx-category="Ăn uống" data-tx-time="Hôm qua, 16:30" data-tx-note="Phindi Hạnh Nhân cỡ vừa" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tx-item w-full text-left p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-cat-shopping/20 text-cat-shopping flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_cafe</span>
+                </span>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Cà phê Highlands</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">16:30</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-expense tabular-nums shrink-0">-65.000 ₫</span>
+            </button>
+
+            <button type="button" data-tx-id="4" data-tx-type="expense" data-tx-amount="1200000" data-tx-title="Mua sắm Shopee" data-tx-category="Mua sắm" data-tx-time="Hôm qua, 11:20" data-tx-note="Đặt phụ kiện bàn làm việc" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tx-item w-full text-left p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-cat-entertainment/20 text-cat-entertainment flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span>
+                </span>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Mua sắm Shopee</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">11:20</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-expense tabular-nums shrink-0">-1.200.000 ₫</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Group: 25/05/2026 -->
+        <section class="tx-group flex flex-col gap-gutter-sm" data-group="25/05/2026">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">25/05/2026</h2>
+            <span data-design-text-token="label-lg" class="group-total font-label text-label-lg text-income tabular-nums">+25.000.000 ₫</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" data-tx-id="5" data-tx-type="income" data-tx-amount="25000000" data-tx-title="Lương tháng 12" data-tx-category="Thu nhập chính" data-tx-time="25/05/2026, 09:00" data-tx-note="Chuyển khoản lương cố định hàng tháng" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tx-item w-full text-left p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-income/20 text-income flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+                </span>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Lương tháng 12</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">09:00</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-income tabular-nums shrink-0">+25.000.000 ₫</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Group: 24/05/2026 -->
+        <section class="tx-group flex flex-col gap-gutter-sm" data-group="24/05/2026">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">24/05/2026</h2>
+            <span data-design-text-token="label-lg" class="group-total font-label text-label-lg text-expense tabular-nums">-753.000 ₫</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" data-tx-id="6" data-tx-type="expense" data-tx-amount="753000" data-tx-title="Tiền điện EVN" data-tx-category="Hóa đơn" data-tx-time="24/05/2026, 20:45" data-tx-note="Thanh toán hóa đơn điện sinh hoạt" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tx-item w-full text-left p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-cat-bills/20 text-cat-bills flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+                </span>
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Tiền điện EVN</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">20:45</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-expense tabular-nums shrink-0">-753.000 ₫</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" hidden class="py-12 flex flex-col items-center justify-center text-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[40px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">receipt_long</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Chưa có giao dịch nào phù hợp với bộ lọc.</p>
+      </div>
+    </main>
+
+    <!-- Floating Primary CTA above Bottom Nav -->
+    <div class="fixed bottom-20 left-0 right-0 z-20 max-w-md mx-auto px-page-margin">
+      <a href="../add-edit-transaction/AddEditTransaction.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg shadow-lg hover:opacity-90 active:scale-95 transition-all duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Thêm giao dịch</span>
+      </a>
+    </div>
+
+    <!-- Transaction Detail & Delete Bottom Sheet Modal -->
+    <div id="detail-modal" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-black/70">
+      <div class="w-full max-w-md rounded-t-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Chi tiết giao dịch</h2>
+          <button id="modal-close" type="button" aria-label="Đóng chi tiết" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span id="detail-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Siêu thị WinMart</span>
+            <span id="detail-amount" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-expense tabular-nums">-854.000 ₫</span>
+          </div>
+          <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Danh mục</span>
+            <span id="detail-category" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Mua sắm</span>
+          </div>
+          <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Thời gian</span>
+            <span id="detail-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Hôm nay, 10:30</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ghi chú</span>
+            <p id="detail-note" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Thực phẩm tươi sống và đồ gia dụng tuần này</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="modal-delete" type="button" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="py-3 px-gutter-md rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Xóa giao dịch</span>
+          </button>
+          <a id="modal-edit" href="../add-edit-transaction/AddEditTransaction.html?mode=edit&amp;id=1" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center py-3 px-gutter-md rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Chỉnh sửa</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-2">
+      <div class="grid grid-cols-5 items-center">
+        <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Tổng quan</span>
+        </a>
+
+        <a href="../transaction-history/TransactionHistory.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-1 text-income">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Giao dịch</span>
+        </a>
+
+        <div class="flex items-center justify-center">
+          <a href="../add-edit-transaction/AddEditTransaction.html" aria-label="Thêm giao dịch mới" class="w-12 h-12 -mt-4 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shadow-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">add</span>
+          </a>
+        </div>
+
+        <a href="../budget/Budget.html" class="flex flex-col items-center justify-center gap-gutter-xs py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pie_chart</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Ngân sách</span>
+        </a>
+
+        <a href="#profile" class="flex flex-col items-center justify-center gap-gutter-xs py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Hồ sơ</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var FILTER_KEY = 'pocketflow_tx_filter';
+      var activeFilter = 'all';
+      try {
+        var saved = localStorage.getItem(FILTER_KEY);
+        if (saved === 'all' || saved === 'income' || saved === 'expense') {
+          activeFilter = saved;
+        }
+      } catch (e) {}
+
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      var searchInput = document.getElementById('search-input');
+      var searchContainer = document.getElementById('search-container');
+      var btnSearch = document.getElementById('btn-toggle-search');
+      var emptyState = document.getElementById('empty-state');
+      var detailModal = document.getElementById('detail-modal');
+      var selectedTxBtn = null;
+
+      function formatVND(num) {
+        return Number(num).toLocaleString('vi-VN') + ' ₫';
+      }
+
+      function applyFilter() {
+        var query = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        var groups = document.querySelectorAll('.tx-group');
+        var visibleCount = 0;
+
+        groups.forEach(function (group) {
+          var items = group.querySelectorAll('.tx-item');
+          var groupVisible = 0;
+          var netTotal = 0;
+
+          items.forEach(function (item) {
+            var type = item.getAttribute('data-tx-type');
+            var title = (item.getAttribute('data-tx-title') || '').toLowerCase();
+            var cat = (item.getAttribute('data-tx-category') || '').toLowerCase();
+            var matchType = activeFilter === 'all' || type === activeFilter;
+            var matchQuery = !query || title.indexOf(query) !== -1 || cat.indexOf(query) !== -1;
+
+            if (matchType && matchQuery) {
+              item.removeAttribute('hidden');
+              groupVisible++;
+              visibleCount++;
+              var amt = Number(item.getAttribute('data-tx-amount') || 0);
+              netTotal += (type === 'income' ? amt : -amt);
+            } else {
+              item.setAttribute('hidden', '');
+            }
+          });
+
+          if (groupVisible > 0) {
+            group.removeAttribute('hidden');
+            var totalEl = group.querySelector('.group-total');
+            if (totalEl) {
+              totalEl.textContent = (netTotal >= 0 ? '+' : '-') + formatVND(Math.abs(netTotal));
+              totalEl.classList.toggle('text-income', netTotal >= 0);
+              totalEl.classList.toggle('text-expense', netTotal < 0);
+            }
+          } else {
+            group.setAttribute('hidden', '');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.removeAttribute('hidden');
+        } else {
+          emptyState.setAttribute('hidden', '');
+        }
+      }
+
+      function updateTabsUI() {
+        filterTabs.forEach(function (tab) {
+          var isSelected = tab.getAttribute('data-filter') === activeFilter;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+          if (isSelected) {
+            tab.classList.add('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+            tab.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          } else {
+            tab.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-primary-container', 'dark:text-dark-on-primary-container');
+            tab.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          }
+        });
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          try { localStorage.setItem(FILTER_KEY, activeFilter); } catch (e) {}
+          updateTabsUI();
+          applyFilter();
+        });
+      });
+
+      if (btnSearch && searchContainer) {
+        btnSearch.addEventListener('click', function () {
+          var isHidden = searchContainer.hasAttribute('hidden');
+          if (isHidden) {
+            searchContainer.removeAttribute('hidden');
+            searchInput.focus();
+          } else {
+            searchContainer.setAttribute('hidden', '');
+            searchInput.value = '';
+            applyFilter();
+          }
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      document.querySelectorAll('.tx-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedTxBtn = btn;
+          var id = btn.getAttribute('data-tx-id');
+          var type = btn.getAttribute('data-tx-type');
+          var amt = Number(btn.getAttribute('data-tx-amount') || 0);
+          document.getElementById('detail-title').textContent = btn.getAttribute('data-tx-title');
+          var amtEl = document.getElementById('detail-amount');
+          amtEl.textContent = (type === 'income' ? '+' : '-') + formatVND(amt);
+          amtEl.classList.toggle('text-income', type === 'income');
+          amtEl.classList.toggle('text-expense', type !== 'income');
+          document.getElementById('detail-category').textContent = btn.getAttribute('data-tx-category');
+          document.getElementById('detail-time').textContent = btn.getAttribute('data-tx-time');
+          document.getElementById('detail-note').textContent = btn.getAttribute('data-tx-note') || 'Không có ghi chú';
+          document.getElementById('modal-edit').setAttribute('href', '../add-edit-transaction/AddEditTransaction.html?mode=edit&id=' + id);
+          detailModal.removeAttribute('hidden');
+        });
+      });
+
+      document.getElementById('modal-close').addEventListener('click', function () {
+        detailModal.setAttribute('hidden', '');
+      });
+
+      document.getElementById('modal-delete').addEventListener('click', function () {
+        if (selectedTxBtn) {
+          selectedTxBtn.remove();
+          selectedTxBtn = null;
+          detailModal.setAttribute('hidden', '');
+          applyFilter();
+        }
+      });
+
+      updateTabsUI();
+      applyFilter();
+    })();
+  </script>
+
+
+</body></html>

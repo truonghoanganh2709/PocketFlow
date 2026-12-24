@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/spacing_lg"
+    android:paddingTop="@dimen/spacing_md"
+    android:paddingBottom="@dimen/spacing_sm">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilBudgetInput"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/dialog_budget_hint"
+        app:boxBackgroundColor="@color/surface_input"
+        app:boxCornerRadiusBottomEnd="@dimen/input_corner_radius"
+        app:boxCornerRadiusBottomStart="@dimen/input_corner_radius"
+        app:boxCornerRadiusTopEnd="@dimen/input_corner_radius"
+        app:boxCornerRadiusTopStart="@dimen/input_corner_radius"
+        app:boxStrokeColor="@color/primary_bright"
+        app:helperText="@string/dialog_budget_helper"
+        app:helperTextTextColor="@color/text_muted"
+        app:hintTextColor="@color/primary_bright">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etBudgetAmount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:maxLength="12"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_subtitle" />
+    </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

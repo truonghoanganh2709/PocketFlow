@@ -1,3 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">pocketflow</string>
+    <string name="app_name">PocketFlow</string>
+
+    <!-- Common Actions & Navigation -->
+    <string name="action_add">Thêm</string>
+    <string name="action_add_transaction">Thêm giao dịch</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_edit">Sửa</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_view_all">Xem tất cả</string>
+    <string name="action_confirm">Xác nhận</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_month_label">Tháng %1$s</string>
+    <string name="dashboard_balance_label">Số dư tháng này</string>
+    <string name="dashboard_total_income">Tổng thu</string>
+    <string name="dashboard_total_expense">Tổng chi</string>
+    <string name="dashboard_budget_title">Ngân sách tháng</string>
+    <string name="dashboard_budget_set">Đặt ngân sách</string>
+    <string name="dashboard_budget_update">Cập nhật</string>
+    <string name="dashboard_budget_unset">Chưa đặt ngân sách</string>
+    <string name="dashboard_budget_unset_hint">Đặt giới hạn chi tiêu để theo dõi ngân sách tháng này.</string>
+    <string name="dashboard_budget_limit_label">Ngân sách</string>
+    <string name="dashboard_budget_spent_label">Đã chi</string>
+    <string name="dashboard_budget_remaining_label">Còn lại</string>
+    <string name="dashboard_budget_usage_percent">Đã dùng %1$d%% ngân sách</string>
+    <string name="dashboard_budget_zero_note">Ngân sách tháng được đặt là 0 ₫.</string>
+    <string name="dashboard_over_budget">Bạn đã vượt ngân sách tháng này</string>
+    <string name="dashboard_largest_expense_title">Khoản chi lớn nhất</string>
+    <string name="dashboard_no_expense_in_month">Chưa có khoản chi nào trong tháng</string>
+    <string name="dashboard_category_title">Chi tiêu theo danh mục</string>
+    <string name="dashboard_category_empty">Chưa có dữ liệu chi tiêu theo danh mục</string>
+    <string name="dashboard_category_percent">%1$d%%</string>
+    <string name="dashboard_recent_title">Giao dịch gần đây</string>
+    <string name="dashboard_recent_empty">Chưa có giao dịch nào trong tháng này</string>
+    <string name="dashboard_open_history_desc">Mở lịch sử giao dịch</string>
+    <string name="dashboard_open_stats_desc">Xem thống kê chi tiết</string>
+    <string name="dashboard_load_sample_desc">Nạp dữ liệu mẫu</string>
+    <string name="dashboard_expense_overview_title">Tổng quan chi tiêu</string>
+    <string name="dashboard_expense_overview_center">Tổng chi</string>
+    <string name="budget_tap_to_edit">Chạm để sửa</string>
+    <string name="quick_amount_50k">+50.000 ₫</string>
+    <string name="quick_amount_100k">+100.000 ₫</string>
+    <string name="quick_amount_500k">+500.000 ₫</string>
+    <string name="action_save_transaction">Lưu giao dịch</string>
+    <string name="action_delete_transaction">Xóa giao dịch</string>
+
+    <!-- Sample Data Dialog -->
+    <string name="dialog_sample_title">Nạp dữ liệu mẫu</string>
+    <string name="dialog_sample_message">Ứng dụng sẽ thêm 24 giao dịch mẫu (gồm thu, chi, vay/nợ trong tháng này và tháng trước) để phục vụ demo và kiểm thử. Bạn có muốn tiếp tục?</string>
+    <string name="sample_data_loaded">Đã nạp %1$d giao dịch mẫu</string>
+    <string name="sample_data_load_failed">Không thể nạp đầy đủ dữ liệu mẫu. Đã lưu %1$d giao dịch.</string>
+
+    <!-- Budget Dialog -->
+    <string name="dialog_budget_title">Ngân sách tháng %1$s</string>
+    <string name="dialog_budget_hint">Số tiền ngân sách (VND)</string>
+    <string name="dialog_budget_helper">Nhập số nguyên VND lớn hơn hoặc bằng 0</string>
+    <string name="budget_saved">Đã lưu ngân sách tháng</string>
+    <string name="budget_save_failed">Không thể lưu ngân sách. Vui lòng thử lại</string>
+
+    <!-- Add / Edit Transaction -->
+    <string name="title_add_transaction">Thêm giao dịch</string>
+    <string name="title_edit_transaction">Sửa giao dịch</string>
+    <string name="label_transaction_type">Loại giao dịch</string>
+    <string name="type_expense">Chi tiêu</string>
+    <string name="type_income">Thu nhập</string>
+    <string name="badge_expense">Chi</string>
+    <string name="badge_income">Thu</string>
+    <string name="label_amount">Số tiền (VND)</string>
+    <string name="hint_amount">Ví dụ: 50000</string>
+    <string name="label_description">Nội dung</string>
+    <string name="hint_description">Ví dụ: Ăn trưa, Lương tháng…</string>
+    <string name="label_category">Danh mục</string>
+    <string name="label_date">Ngày giao dịch</string>
+    <string name="hint_pick_date">Chọn ngày giao dịch</string>
+    <string name="transaction_meta_format">%1$s • %2$s</string>
+    <string name="transaction_meta_with_wallet_format">%1$s • %2$s • %3$s</string>
+
+    <!-- History & Filters -->
+    <string name="title_transaction_history">Lịch sử giao dịch</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_income">Thu nhập</string>
+    <string name="filter_expense">Chi tiêu</string>
+    <string name="history_empty_all">Chưa có giao dịch nào</string>
+    <string name="history_empty_income">Không có giao dịch thu</string>
+    <string name="history_empty_expense">Không có giao dịch chi</string>
+    <string name="history_hint_actions">Chạm để sửa • Nhấn giữ để xóa</string>
+    <string name="filter_save_failed">Không thể lưu bộ lọc. Vui lòng thử lại</string>
+
+    <!-- Delete Confirmation -->
+    <string name="dialog_delete_title">Xác nhận xóa</string>
+    <string name="dialog_delete_message">Bạn có chắc muốn xóa giao dịch này?</string>
+    <string name="dialog_delete_message_detail">Bạn có chắc muốn xóa giao dịch «%1$s – %2$s»?</string>
+
+    <!-- Categories: Income -->
+    <string name="cat_salary">Lương</string>
+    <string name="cat_bonus">Thưởng</string>
+    <string name="cat_investment">Đầu tư</string>
+    <string name="cat_other_income">Thu nhập khác</string>
+
+    <!-- Categories: Expense -->
+    <string name="cat_food">Ăn uống</string>
+    <string name="cat_transport">Di chuyển</string>
+    <string name="cat_shopping">Mua sắm</string>
+    <string name="cat_entertainment">Giải trí</string>
+    <string name="cat_bills">Hóa đơn</string>
+    <string name="cat_health">Sức khỏe</string>
+    <string name="cat_education">Học tập</string>
+    <string name="cat_other_expense">Chi phí khác</string>
+
+    <!-- Validation & Feedback Messages -->
+    <string name="error_empty_description">Vui lòng nhập nội dung giao dịch</string>
+    <string name="error_description_too_long">Nội dung tối đa 100 ký tự</string>
+    <string name="error_empty_amount">Vui lòng nhập số tiền</string>
+    <string name="error_invalid_amount">Số tiền không hợp lệ</string>
+    <string name="error_amount_not_positive">Số tiền phải lớn hơn 0</string>
+    <string name="error_amount_too_large">Số tiền vượt quá giới hạn cho phép</string>
+    <string name="error_invalid_type">Vui lòng chọn loại giao dịch hợp lệ</string>
+    <string name="error_empty_category">Vui lòng chọn danh mục</string>
+    <string name="error_invalid_category_for_type">Danh mục không phù hợp với loại giao dịch</string>
+    <string name="error_invalid_date">Ngày giao dịch không hợp lệ</string>
+    <string name="error_future_date">Ngày giao dịch không được ở tương lai</string>
+    <string name="error_invalid_budget">Ngân sách phải là số lớn hơn hoặc bằng 0</string>
+    <string name="error_budget_too_large">Ngân sách vượt quá giới hạn cho phép</string>
+
+    <string name="toast_transaction_saved">Đã lưu giao dịch</string>
+    <string name="toast_transaction_save_failed">Không thể lưu giao dịch. Vui lòng thử lại</string>
+    <string name="toast_transaction_deleted">Đã xóa giao dịch</string>
+    <string name="toast_transaction_delete_failed">Không thể xóa giao dịch</string>
+    <string name="toast_transaction_not_found">Giao dịch không tồn tại</string>
+    <string name="toast_storage_read_failed">Không thể đọc dữ liệu. Vui lòng thử lại</string>
+
+    <!-- Month Navigation -->
+    <string name="action_prev_month">Tháng trước</string>
+    <string name="action_next_month">Tháng sau</string>
+    <string name="action_current_month">Tháng này</string>
+    <string name="dashboard_balance_month_label">Số dư tháng %1$s</string>
+    <string name="history_all_months">Tất cả các tháng</string>
+    <string name="action_all_months">Tất cả</string>
+
+    <!-- Line Charts -->
+    <string name="dashboard_chart_title">Biểu đồ thu chi</string>
+    <string name="chart_tab_income">Thu nhập</string>
+    <string name="chart_tab_expense">Chi tiêu</string>
+    <string name="chart_empty_income">Chưa có dữ liệu thu nhập trong tháng này</string>
+    <string name="chart_empty_expense">Chưa có dữ liệu chi tiêu trong tháng này</string>
+    <string name="chart_summary_income">Tổng thu tháng %1$s: %2$s</string>
+    <string name="chart_summary_expense">Tổng chi tháng %1$s: %2$s</string>
+    <string name="chart_point_detail">Ngày %1$s: %2$s</string>
+    <string name="chart_tap_hint">Chạm vào biểu đồ để xem chi tiết từng ngày</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_dashboard">Tổng quan</string>
+    <string name="nav_statistics">Thống kê</string>
+    <string name="nav_budget">Ngân sách</string>
+    <string name="nav_history">Lịch sử</string>
+
+    <!-- Statistics -->
+    <string name="title_statistics">Thống kê tài chính</string>
+
+    <!-- Budget & Category Budgets -->
+    <string name="title_budget">Quản lý ngân sách</string>
+    <string name="budget_manage_categories">Theo danh mục</string>
+    <string name="budget_category_section_title">Ngân sách theo danh mục</string>
+    <string name="budget_category_unset">Chưa thiết lập ngân sách</string>
+    <string name="budget_category_set_btn">Đặt</string>
+    <string name="budget_category_edit_btn">Sửa</string>
+    <string name="budget_category_spent_only">Đã chi: %1$s</string>
+    <string name="budget_category_ratio_format">Đã chi %1$s / %2$s</string>
+    <string name="budget_category_remaining_format">Còn lại: %1$s</string>
+    <string name="budget_category_over_badge">Vượt ngân sách</string>
+    <string name="dialog_category_budget_title">Ngân sách %1$s – %2$s</string>
+    <string name="action_clear_budget">Xóa giới hạn</string>
+    <string name="category_budget_saved">Đã lưu ngân sách danh mục</string>
+    <string name="category_budget_cleared">Đã xóa giới hạn danh mục</string>
+    <string name="budget_past_month_readonly">Tháng đã qua — chỉ xem, không thể chỉnh sửa ngân sách</string>
+    <string name="budget_allocated_with_monthly">Đã phân bổ: %1$s / %2$s</string>
+    <string name="budget_allocated_only">Tổng hạn mức danh mục: %1$s</string>
+    <string name="budget_unallocated_remaining">Chưa phân bổ: %1$s</string>
+    <string name="budget_allocation_exceeds_monthly">Tổng hạn mức danh mục vượt ngân sách tháng %1$s</string>
+    <string name="budget_allocation_unset_monthly_hint">Chưa đặt ngân sách tháng. Bạn có thể đồng bộ theo tổng danh mục.</string>
+    <string name="budget_sync_update_btn">Đồng bộ ngân sách tháng</string>
+    <string name="budget_sync_set_btn">Đặt ngân sách tháng theo tổng</string>
+    <string name="budget_synced_from_categories">Đã đồng bộ ngân sách tháng theo tổng danh mục</string>
+
+    <!-- Wallets -->
+    <string name="wallet_type_cash">Tiền mặt</string>
+    <string name="wallet_type_bank">Tài khoản ngân hàng</string>
+    <string name="wallet_type_savings">Khoản tiết kiệm</string>
+    <string name="wallet_type_ewallet">Ví điện tử</string>
+    <string name="wallet_type_other">Ví khác</string>
+    <string name="dashboard_total_wallets_label">Tổng số dư tất cả các ví</string>
+    <string name="dashboard_wallets_title">Các ví của tôi</string>
+    <string name="action_create_wallet">Tạo ví</string>
+    <string name="dialog_create_wallet_title">Tạo ví mới</string>
+    <string name="dialog_edit_wallet_title">Chỉnh sửa ví</string>
+    <string name="label_wallet_name">Tên ví</string>
+    <string name="hint_wallet_name">Ví dụ: Vietcombank, Tiền mặt…</string>
+    <string name="label_wallet_type">Loại ví</string>
+    <string name="label_wallet_initial_balance">Số dư ban đầu (VND)</string>
+    <string name="hint_wallet_initial_balance">Mặc định: 0</string>
+    <string name="wallet_initial_balance_helper">Nhập số nguyên VND lớn hơn hoặc bằng 0 (để trống = 0)</string>
+    <string name="label_wallet">Ví giao dịch</string>
+    <string name="wallet_spinner_item_format">%1$s (%2$s)</string>
+    <string name="dialog_negative_balance_title">Số dư ví không đủ</string>
+    <string name="dialog_negative_balance_message">Ví «%1$s» hiện có %2$s. Sau giao dịch này số dư sẽ là %3$s. Bạn vẫn muốn lưu giao dịch?</string>
+    <string name="action_review_again">Kiểm tra lại</string>
+    <string name="action_save_anyway">Vẫn lưu</string>
+    <string name="wallet_saved">Đã lưu ví</string>
+    <string name="wallet_save_failed">Không thể lưu ví. Vui lòng thử lại</string>
+    <string name="wallet_deleted">Đã xóa ví</string>
+    <string name="wallet_delete_failed">Không thể xóa ví</string>
+    <string name="wallet_delete_last_error">Phải giữ lại ít nhất 1 ví</string>
+    <string name="dialog_delete_wallet_title">Xác nhận xóa ví</string>
+    <string name="dialog_delete_wallet_message">Xóa ví «%1$s»? Các giao dịch thuộc ví này (%2$d) sẽ được chuyển sang ví «%3$s».</string>
+    <string name="error_empty_wallet_name">Vui lòng nhập tên ví</string>
+    <string name="error_wallet_name_too_long">Tên ví tối đa 50 ký tự</string>
+    <string name="error_invalid_wallet_balance">Số dư ban đầu phải là số lớn hơn hoặc bằng 0</string>
+    <string name="error_wallet_balance_too_large">Số dư ban đầu vượt quá giới hạn cho phép</string>
+
+    <!-- Search -->
+    <string name="dashboard_search_hint">Tìm giao dịch (nội dung, danh mục, ví…)</string>
+    <string name="dashboard_search_results_title">Kết quả tìm kiếm (%1$d)</string>
+    <string name="dashboard_search_empty">Không tìm thấy giao dịch phù hợp</string>
+
+    <!-- Debt & Loan -->
+    <string name="type_debt">Đi vay</string>
+    <string name="type_loan">Cho vay</string>
+    <string name="badge_debt">Vay</string>
+    <string name="badge_loan">Cho vay</string>
+    <string name="filter_debt">Đi vay</string>
+    <string name="filter_loan">Cho vay</string>
+    <string name="history_empty_debt">Không có giao dịch đi vay</string>
+    <string name="history_empty_loan">Không có giao dịch cho vay</string>
+    <string name="dashboard_total_debt">Đi vay</string>
+    <string name="dashboard_total_loan">Cho vay</string>
+
+    <!-- Categories: Debt -->
+    <string name="cat_borrow_personal">Vay người thân / bạn bè</string>
+    <string name="cat_borrow_bank">Vay ngân hàng / tín dụng</string>
+    <string name="cat_collect_debt">Thu hồi nợ</string>
+    <string name="cat_other_debt">Khoản vay khác</string>
+
+    <!-- Categories: Loan -->
+    <string name="cat_lend_personal">Cho người thân / bạn bè vay</string>
+    <string name="cat_repay_debt">Trả nợ</string>
+    <string name="cat_other_loan">Khoản cho vay khác</string>
+
+    <!-- Debt/Loan Due Date & Reminders -->
+    <string name="label_due_date">Ngày hẹn trả (không bắt buộc)</string>
+    <string name="hint_pick_due_date">Chưa đặt hạn trả</string>
+    <string name="action_clear_due_date">Xóa hạn trả</string>
+    <string name="label_mark_settled">Đã tất toán</string>
+    <string name="debt_settled_tag">Đã tất toán</string>
+    <string name="debt_due_date_short">Hạn %1$s</string>
+    <string name="dashboard_reminders_title">Vay / Nợ chưa tất toán</string>
+    <string name="dashboard_reminders_count">%1$d khoản</string>
+    <string name="reminder_overdue_days">Quá hạn %1$d ngày</string>
+    <string name="reminder_due_today">Đến hạn hôm nay</string>
+    <string name="reminder_due_in_days">Còn %1$d ngày</string>
+    <string name="reminder_no_due_date">Chưa đặt hạn trả</string>
+    <string name="action_settle_debt">Đã trả</string>
+    <string name="action_settle_loan">Đã thu</string>
+    <string name="dialog_settle_debt_title">Xác nhận trả nợ</string>
+    <string name="dialog_settle_loan_title">Xác nhận thu nợ</string>
+    <string name="dialog_settle_debt_message">Đánh dấu đã trả khoản «%1$s» (%2$s)? Hệ thống sẽ tự tạo giao dịch Trả nợ vào ví «%3$s».</string>
+    <string name="dialog_settle_loan_message">Đánh dấu đã thu khoản «%1$s» (%2$s)? Hệ thống sẽ tự tạo giao dịch Thu hồi nợ vào ví «%3$s».</string>
+    <string name="settlement_desc_repay">Trả nợ: %1$s</string>
+    <string name="settlement_desc_collect">Thu nợ: %1$s</string>
+    <string name="toast_settlement_success">Đã tất toán và cập nhật số dư ví</string>
+    <string name="toast_settlement_failed">Không thể tất toán. Vui lòng thử lại</string>
+
+    <!-- Wallet Balance Adjustment -->
+    <string name="wallet_current_balance_format">Số dư hiện tại: %1$s</string>
+    <string name="action_adjust_wallet_balance">Điều chỉnh số dư thực tế</string>
+    <string name="dialog_adjust_balance_title">Điều chỉnh số dư – %1$s</string>
+    <string name="label_actual_wallet_balance">Số dư thực tế hiện có (VND)</string>
+    <string name="hint_actual_wallet_balance">Nhập số tiền thực tế trong ví</string>
+    <string name="adjust_balance_helper">Hệ thống sẽ tự tạo giao dịch chênh lệch để khớp số dư</string>
+    <string name="adjust_preview_matched">Số dư đã khớp, không cần điều chỉnh</string>
+    <string name="adjust_preview_expense">Chênh lệch -%1$s → Tạo giao dịch Chi phí khác</string>
+    <string name="adjust_preview_income">Chênh lệch +%1$s → Tạo giao dịch Thu nhập khác</string>
+    <string name="adjust_tx_description">Điều chỉnh số dư</string>
+    <string name="toast_balance_already_matched">Số dư ví đã khớp</string>
+    <string name="toast_balance_adjusted">Đã điều chỉnh số dư ví</string>
+    <string name="toast_balance_adjust_failed">Không thể điều chỉnh số dư. Vui lòng thử lại</string>
+    <string name="error_invalid_actual_balance">Số dư thực tế không hợp lệ</string>
 </resources>

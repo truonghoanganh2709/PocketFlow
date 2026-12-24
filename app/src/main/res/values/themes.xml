@@ -1,14 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Pocketflow" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/emerald</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/navy</item>
-        <item name="colorOnSecondary">@color/white</item>
-        <item name="android:statusBarColor">@color/navy</item>
-        <item name="android:navigationBarColor">@color/white</item>
-        <item name="android:windowBackground">@color/light_gray</item>
-        <item name="android:textColorPrimary">@color/navy</item>
+    <style name="Theme.Pocketflow" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/primary_bright</item>
+        <item name="colorOnPrimary">@color/on_primary_dark</item>
+        <item name="colorPrimaryContainer">@color/primary_green</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/secondary_green</item>
+        <item name="colorOnSecondary">@color/on_primary_dark</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="colorError">@color/error_light</item>
+        <item name="colorOnError">@color/on_error_container</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
+        <item name="android:colorBackground">@color/bg_surface</item>
+        <item name="colorSurface">@color/bg_surface</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_card</item>
+        <item name="colorSurfaceContainer">@color/surface_input</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_high</item>
+        <item name="colorSurfaceVariant">@color/surface_input</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/border_subtle</item>
+        <item name="android:statusBarColor">@color/bg_surface</item>
+        <item name="android:navigationBarColor">@color/surface_card</item>
+        <item name="android:windowBackground">@color/bg_surface</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_muted</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Pocketflow.AlertDialog</item>
+    </style>
+
+    <style name="ThemeOverlay.Pocketflow.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="colorPrimary">@color/primary_bright</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Pocketflow.DialogButton.Positive</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Pocketflow.DialogButton.Negative</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Pocketflow.Dialog</item>
+    </style>
+
+    <style name="ShapeAppearance.Pocketflow.Dialog" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Widget.Pocketflow.DialogButton.Positive" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/primary_bright</item>
+    </style>
+
+    <style name="Widget.Pocketflow.DialogButton.Negative" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+
+    <style name="Widget.Pocketflow.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/selector_chip_bg</item>
+        <item name="android:textColor">@color/selector_chip_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">999dp</item>
+        <item name="chipMinHeight">38dp</item>
+        <item name="chipStartPadding">14dp</item>
+        <item name="chipEndPadding">14dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="ensureMinTouchTargetSize">false</item>
     </style>
 </resources>

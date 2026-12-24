@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="dashboard_bottom_padding">96dp</dimen>
+
+    <!-- Cards & Controls -->
+    <dimen name="card_corner_radius">20dp</dimen>
+    <dimen name="item_corner_radius">16dp</dimen>
+    <dimen name="input_corner_radius">12dp</dimen>
+    <dimen name="card_elevation">0dp</dimen>
+    <dimen name="card_stroke_width">1dp</dimen>
+    <dimen name="badge_corner_radius">12dp</dimen>
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="progress_height">8dp</dimen>
+    <dimen name="icon_size_sm">20dp</dimen>
+    <dimen name="icon_size_md">24dp</dimen>
+    <dimen name="header_overlap_offset">-24dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_subtitle">16sp</dimen>
+    <dimen name="text_title">18sp</dimen>
+    <dimen name="text_hero">30sp</dimen>
+</resources>

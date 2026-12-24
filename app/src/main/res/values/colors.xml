@@ -1,7 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="navy">#FF0A2540</color>
-    <color name="emerald">#FF0F9D6E</color>
+    <!-- Stitch Dark Fintech Surfaces -->
+    <color name="bg_surface">#FF0B0D0E</color>
+    <color name="surface_lowest">#FF08090A</color>
+    <color name="surface_card">#FF14171A</color>
+    <color name="surface_input">#FF1B1F24</color>
+    <color name="surface_high">#FF23282E</color>
+    <color name="border_subtle">#FF272C33</color>
+    <color name="outline">#FF6B7280</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFF3F4F6</color>
+    <color name="text_muted">#FF9CA3AF</color>
+
+    <!-- Brand & Semantic -->
+    <color name="primary_bright">#FF4BE277</color>
+    <color name="primary_green">#FF22C55E</color>
+    <color name="on_primary_dark">#FF003915</color>
+    <color name="on_primary_container">#FF002109</color>
+    <color name="secondary_green">#FF96D59D</color>
+    <color name="secondary_container">#FF163821</color>
+    <color name="on_secondary_container">#FF89C78F</color>
+    <color name="error_light">#FFF87171</color>
+    <color name="error_container">#FF4C1D1D</color>
+    <color name="on_error_container">#FFFFDAD6</color>
+    <color name="expense_stroke_alert">#80EF4444</color>
+
+    <!-- Category Palette (accent + 20% alpha soft bg) -->
+    <color name="cat_food">#FF3B82F6</color>
+    <color name="cat_food_soft">#333B82F6</color>
+    <color name="cat_transport">#FF22C55E</color>
+    <color name="cat_transport_soft">#3322C55E</color>
+    <color name="cat_shopping">#FFF97316</color>
+    <color name="cat_shopping_soft">#33F97316</color>
+    <color name="cat_entertainment">#FFA855F7</color>
+    <color name="cat_entertainment_soft">#33A855F7</color>
+    <color name="cat_bills">#FFEAB308</color>
+    <color name="cat_bills_soft">#33EAB308</color>
+    <color name="cat_health">#FFEC4899</color>
+    <color name="cat_health_soft">#33EC4899</color>
+    <color name="cat_education">#FF06B6D4</color>
+    <color name="cat_education_soft">#3306B6D4</color>
+    <color name="cat_other">#FF9CA3AF</color>
+    <color name="cat_other_soft">#339CA3AF</color>
+
+    <!-- Harmonized Legacy Tokens -->
+    <color name="navy">#FF0B0D0E</color>
+    <color name="navy_light">#FF1B1F24</color>
+    <color name="emerald">#FF22C55E</color>
+    <color name="emerald_soft">#3322C55E</color>
+    <color name="expense_red">#FFEF4444</color>
+    <color name="expense_red_soft">#33EF4444</color>
+    <color name="warning_amber">#FFEAB308</color>
+    <color name="debt_amber">#FFF59E0B</color>
+    <color name="debt_amber_soft">#33F59E0B</color>
+    <color name="loan_indigo">#FF818CF8</color>
+    <color name="loan_indigo_soft">#33818CF8</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="light_gray">#FFF4F6F8</color>
+    <color name="light_gray">#FF0B0D0E</color>
+    <color name="text_secondary">#FF9CA3AF</color>
+    <color name="divider_gray">#FF272C33</color>
+    <color name="card_stroke">#FF272C33</color>
+    <color name="month_chip_bg">#FF1B1F24</color>
 </resources>
