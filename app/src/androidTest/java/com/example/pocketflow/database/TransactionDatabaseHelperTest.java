@@ -121,6 +121,8 @@ public class TransactionDatabaseHelperTest {
         assertTrue(dbHelper.deleteWallet(customId, 1L));
         assertNull(dbHelper.getWalletById(customId));
         assertEquals(1L, dbHelper.getTransactionById(debtId).getWalletId());
+        // Số dư ban đầu của ví bị xóa được cộng vào ví nhận, tổng tài sản không đổi
+        assertEquals(300_000L, dbHelper.getWalletById(1L).getInitialBalance());
     }
 
     @Test
@@ -149,5 +151,29 @@ public class TransactionDatabaseHelperTest {
         assertNotNull(settlementReloaded);
         assertEquals(Category.REPAY_DEBT.getCode(), settlementReloaded.getCategory());
         assertTrue(settlementReloaded.isSettled());
+
+        // Tất toán lần hai phải bị từ chối, không tạo thêm giao dịch đối ứng
+        Transaction duplicate = new Transaction(0L, "Trả nợ: Vay tiền sách", 200_000L, TransactionType.LOAN,
+                Category.REPAY_DEBT.getCode(), "2026-12-24", 1L, null, true);
+        assertFalse(dbHelper.settleDebtOrLoanTransaction(debtId, duplicate));
+        assertEquals(2, dbHelper.getAllTransactions().size());
+    }
+
+    @Test
+    public void updateAndSettle_savesEditAndCreatesSettlement() {
+        long loanId = dbHelper.insertTransaction(new Transaction(0L, "Cho bạn vay", 100_000L, TransactionType.LOAN,
+                Category.LEND_PERSONAL.getCode(), "2026-12-10", 1L, null, false));
+
+        Transaction edited = new Transaction(loanId, "Cho bạn vay ăn trưa", 120_000L, TransactionType.LOAN,
+                Category.LEND_PERSONAL.getCode(), "2026-12-10", 1L, null, true);
+        Transaction settlement = new Transaction(0L, "Thu nợ: Cho bạn vay ăn trưa", 120_000L, TransactionType.DEBT,
+                Category.COLLECT_DEBT.getCode(), "2026-12-24", 1L, null, true);
+        assertTrue(dbHelper.updateAndSettleTransaction(edited, settlement));
+
+        Transaction reloaded = dbHelper.getTransactionById(loanId);
+        assertEquals(120_000L, reloaded.getAmount());
+        assertEquals("Cho bạn vay ăn trưa", reloaded.getDescription());
+        assertTrue(reloaded.isSettled());
+        assertEquals(2, dbHelper.getAllTransactions().size());
     }
 }

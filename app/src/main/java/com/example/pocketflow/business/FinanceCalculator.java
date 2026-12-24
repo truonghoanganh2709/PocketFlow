@@ -148,6 +148,16 @@ public final class FinanceCalculator {
         return budget - totalExpense;
     }
 
+    /**
+     * Tính phần trăm đã dùng của ngân sách, chặn trên để không tràn kiểu int khi ngân sách rất nhỏ.
+     */
+    public static int calculateUsagePercent(long budget, long spent) {
+        if (budget <= 0L) {
+            return spent > 0L ? 100 : 0;
+        }
+        return (int) Math.min(Integer.MAX_VALUE, Math.round((spent * 100.0) / budget));
+    }
+
     public static Transaction findLargestExpense(ArrayList<Transaction> list) {
         if (list == null) {
             return null;
@@ -178,13 +188,14 @@ public final class FinanceCalculator {
             }
         }
 
+        LinkedHashMap<String, Integer> percentages = calculatePercentages(totalsByCategory, totalExpense);
         ArrayList<CategorySummary> summaries = new ArrayList<>();
         for (Map.Entry<String, Long> entry : totalsByCategory.entrySet()) {
-            long amount = entry.getValue();
-            int percentage = totalExpense > 0L
-                    ? (int) Math.round((amount * 100.0) / totalExpense)
-                    : 0;
-            summaries.add(new CategorySummary(entry.getKey(), amount, percentage));
+            summaries.add(new CategorySummary(
+                    entry.getKey(),
+                    entry.getValue(),
+                    percentages.get(entry.getKey())
+            ));
         }
 
         Collections.sort(summaries, new Comparator<CategorySummary>() {
@@ -194,6 +205,40 @@ public final class FinanceCalculator {
             }
         });
         return summaries;
+    }
+
+    /**
+     * Chia phần trăm theo phương pháp phần dư lớn nhất để tổng các danh mục luôn bằng 100%.
+     */
+    private static LinkedHashMap<String, Integer> calculatePercentages(
+            LinkedHashMap<String, Long> amounts,
+            long total
+    ) {
+        LinkedHashMap<String, Integer> percentages = new LinkedHashMap<>();
+        final LinkedHashMap<String, Long> remainders = new LinkedHashMap<>();
+        int assigned = 0;
+        for (Map.Entry<String, Long> entry : amounts.entrySet()) {
+            long scaled = entry.getValue() * 100L;
+            int floor = total > 0L ? (int) (scaled / total) : 0;
+            percentages.put(entry.getKey(), floor);
+            remainders.put(entry.getKey(), total > 0L ? scaled % total : 0L);
+            assigned += floor;
+        }
+        if (total <= 0L) {
+            return percentages;
+        }
+        ArrayList<String> byRemainder = new ArrayList<>(amounts.keySet());
+        Collections.sort(byRemainder, new Comparator<String>() {
+            @Override
+            public int compare(String a, String b) {
+                return Long.compare(remainders.get(b), remainders.get(a));
+            }
+        });
+        for (int i = 0; i < 100 - assigned && i < byRemainder.size(); i++) {
+            String key = byRemainder.get(i);
+            percentages.put(key, percentages.get(key) + 1);
+        }
+        return percentages;
     }
 
     public static DashboardSummary calculateDashboardSummary(

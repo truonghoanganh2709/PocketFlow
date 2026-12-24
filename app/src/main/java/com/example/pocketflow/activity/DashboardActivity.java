@@ -742,7 +742,7 @@ public class DashboardActivity extends AppCompatActivity {
             progressBudget.setProgressTintList(ColorStateList.valueOf(barColor));
             tvBudgetUsageNote.setText(R.string.dashboard_budget_zero_note);
         } else {
-            int rawPercent = (int) Math.round((monthExpense * 100.0) / configuredBudget);
+            int rawPercent = FinanceCalculator.calculateUsagePercent(configuredBudget, monthExpense);
             int clampedProgress = Math.min(100, Math.max(0, rawPercent));
             progressBudget.setProgress(clampedProgress);
             int barColor;

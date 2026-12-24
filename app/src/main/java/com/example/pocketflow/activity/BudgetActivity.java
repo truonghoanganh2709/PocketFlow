@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -17,6 +18,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.widget.ImageViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -73,6 +75,7 @@ public class BudgetActivity extends AppCompatActivity {
     private LinearLayout layoutBudgetDetails;
     private TextView tvBudgetAmount;
     private TextView tvBudgetSpent;
+    private ImageView ivBudgetStatus;
     private TextView tvBudgetRemaining;
     private ProgressBar progressBudget;
     private TextView tvBudgetUsageNote;
@@ -187,6 +190,7 @@ public class BudgetActivity extends AppCompatActivity {
         layoutBudgetDetails = findViewById(R.id.layoutBudgetDetails);
         tvBudgetAmount = findViewById(R.id.tvBudgetAmount);
         tvBudgetSpent = findViewById(R.id.tvBudgetSpent);
+        ivBudgetStatus = findViewById(R.id.ivBudgetStatus);
         tvBudgetRemaining = findViewById(R.id.tvBudgetRemaining);
         progressBudget = findViewById(R.id.progressBudget);
         tvBudgetUsageNote = findViewById(R.id.tvBudgetUsageNote);
@@ -392,6 +396,11 @@ public class BudgetActivity extends AppCompatActivity {
         tvBudgetRemaining.setText(CurrencyUtils.formatVnd(remaining));
 
         boolean isOverBudget = remaining < 0L;
+        ivBudgetStatus.setImageResource(isOverBudget ? R.drawable.ic_close : R.drawable.ic_check_circle);
+        ImageViewCompat.setImageTintList(ivBudgetStatus, ColorStateList.valueOf(ContextCompat.getColor(
+                this,
+                isOverBudget ? R.color.expense_red : R.color.primary_green
+        )));
         if (isOverBudget) {
             tvBudgetRemaining.setTextColor(ContextCompat.getColor(this, R.color.expense_red));
             tvOverBudgetWarning.setVisibility(View.VISIBLE);
@@ -408,7 +417,7 @@ public class BudgetActivity extends AppCompatActivity {
             progressBudget.setProgressTintList(ColorStateList.valueOf(barColor));
             tvBudgetUsageNote.setText(R.string.dashboard_budget_zero_note);
         } else {
-            int rawPercent = (int) Math.round((monthExpense * 100.0) / configuredBudget);
+            int rawPercent = FinanceCalculator.calculateUsagePercent(configuredBudget, monthExpense);
             int clampedProgress = Math.min(100, Math.max(0, rawPercent));
             progressBudget.setProgress(clampedProgress);
             int barColor;

@@ -325,6 +325,9 @@ public class TransactionDatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    /**
+     * Xóa ví: chuyển toàn bộ giao dịch và số dư ban đầu sang ví nhận để tổng tài sản không đổi.
+     */
     public boolean deleteWallet(long walletId, long fallbackWalletId) {
         if (walletId <= 0L || fallbackWalletId <= 0L || walletId == fallbackWalletId) {
             return false;
@@ -340,6 +343,14 @@ public class TransactionDatabaseHelper extends SQLiteOpenHelper {
                         reassign,
                         COLUMN_WALLET_ID + " = ?",
                         new String[]{String.valueOf(walletId)}
+                );
+                db.execSQL(
+                        "UPDATE " + TABLE_WALLETS
+                                + " SET " + COLUMN_WALLET_INITIAL_BALANCE + " = " + COLUMN_WALLET_INITIAL_BALANCE
+                                + " + COALESCE((SELECT " + COLUMN_WALLET_INITIAL_BALANCE + " FROM " + TABLE_WALLETS
+                                + " WHERE " + COLUMN_ID + " = ?), 0)"
+                                + " WHERE " + COLUMN_ID + " = ?",
+                        new Object[]{walletId, fallbackWalletId}
                 );
                 int deleted = db.delete(
                         TABLE_WALLETS,
@@ -424,20 +435,40 @@ public class TransactionDatabaseHelper extends SQLiteOpenHelper {
         return 0;
     }
 
+    /**
+     * Tất toán một khoản chưa tất toán và tạo giao dịch đối ứng trong cùng một transaction.
+     * Trả về false nếu khoản này đã tất toán trước đó, để không tạo giao dịch đối ứng hai lần.
+     */
     public boolean settleDebtOrLoanTransaction(long originalTxId, Transaction settlementTx) {
         if (originalTxId <= 0L || settlementTx == null) {
             return false;
         }
+        ContentValues updateValues = new ContentValues();
+        updateValues.put(COLUMN_IS_SETTLED, 1);
+        return settleWithValues(originalTxId, updateValues, settlementTx);
+    }
+
+    /**
+     * Lưu nội dung đã sửa của khoản vay/cho vay đồng thời tất toán khoản đó.
+     */
+    public boolean updateAndSettleTransaction(Transaction transaction, Transaction settlementTx) {
+        if (transaction == null || transaction.getId() <= 0L || settlementTx == null) {
+            return false;
+        }
+        ContentValues updateValues = toContentValues(transaction);
+        updateValues.put(COLUMN_IS_SETTLED, 1);
+        return settleWithValues(transaction.getId(), updateValues, settlementTx);
+    }
+
+    private boolean settleWithValues(long originalTxId, ContentValues updateValues, Transaction settlementTx) {
         try {
             SQLiteDatabase db = getWritableDatabase();
             db.beginTransaction();
             try {
-                ContentValues updateValues = new ContentValues();
-                updateValues.put(COLUMN_IS_SETTLED, 1);
                 int rows = db.update(
                         TABLE_TRANSACTIONS,
                         updateValues,
-                        COLUMN_ID + " = ?",
+                        COLUMN_ID + " = ? AND " + COLUMN_IS_SETTLED + " = 0",
                         new String[]{String.valueOf(originalTxId)}
                 );
                 if (rows != 1) {
