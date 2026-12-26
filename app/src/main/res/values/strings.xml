@@ -218,6 +218,7 @@
     <string name="dialog_delete_wallet_message">Xóa ví «%1$s»? Các giao dịch thuộc ví này (%2$d) và số dư ban đầu sẽ được chuyển sang ví «%3$s».</string>
     <string name="error_empty_wallet_name">Vui lòng nhập tên ví</string>
     <string name="error_wallet_name_too_long">Tên ví tối đa 50 ký tự</string>
+    <string name="error_duplicate_wallet_name">Tên ví đã tồn tại</string>
     <string name="error_invalid_wallet_balance">Số dư ban đầu phải là số lớn hơn hoặc bằng 0</string>
     <string name="error_wallet_balance_too_large">Số dư ban đầu vượt quá giới hạn cho phép</string>
 

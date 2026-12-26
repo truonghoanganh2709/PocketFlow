@@ -2,6 +2,8 @@ package com.example.pocketflow.activity;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isChecked;
@@ -78,6 +80,24 @@ public class TransactionHistoryActivityTest {
             onView(withText("Ăn trưa")).perform(click());
             onView(withId(R.id.tvFormTitle)).check(matches(withText(R.string.title_edit_transaction)));
             onView(withId(R.id.btnDeleteTransaction)).check(matches(isDisplayed()));
+        }
+    }
+
+    @Test
+    public void searchFiltersTransactionsAndPersistsAcrossRecreation() {
+        try (ActivityScenario<TransactionHistoryActivity> scenario =
+                     ActivityScenario.launch(TransactionHistoryActivity.class)) {
+            onView(withId(R.id.etHistorySearch)).perform(replaceText("an trua"), closeSoftKeyboard());
+            onView(withText("Ăn trưa")).check(matches(isDisplayed()));
+            onView(withText("Lương tháng")).check(doesNotExist());
+
+            scenario.recreate();
+            onView(withText("Ăn trưa")).check(matches(isDisplayed()));
+            onView(withText("Lương tháng")).check(doesNotExist());
+
+            onView(withId(R.id.etHistorySearch)).perform(replaceText(""), closeSoftKeyboard());
+            onView(withText("Lương tháng")).check(matches(isDisplayed()));
+            onView(withText("Ăn trưa")).check(matches(isDisplayed()));
         }
     }
 }

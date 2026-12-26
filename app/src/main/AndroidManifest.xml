@@ -48,7 +48,8 @@
             android:name=".activity.TransactionHistoryActivity"
             android:exported="false"
             android:label="@string/title_transaction_history"
-            android:theme="@style/Theme.Pocketflow" />
+            android:theme="@style/Theme.Pocketflow"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
     </application>
 
 </manifest>

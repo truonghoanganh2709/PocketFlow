@@ -9,8 +9,11 @@ import com.example.pocketflow.business.TransactionValidator.ErrorField;
 import com.example.pocketflow.business.TransactionValidator.ValidationResult;
 import com.example.pocketflow.model.Category;
 import com.example.pocketflow.model.TransactionType;
+import com.example.pocketflow.model.Wallet;
 
 import org.junit.Test;
+
+import java.util.ArrayList;
 
 public class TransactionValidatorTest {
 
@@ -234,5 +237,51 @@ public class TransactionValidatorTest {
         ValidationResult tooSmall = TransactionValidator.validateActualWalletBalance("-1000000000000");
         assertFalse(tooSmall.isValid());
         assertEquals(ErrorCode.WALLET_BALANCE_TOO_LARGE, tooSmall.getErrorCode());
+    }
+
+    @Test
+    public void walletDuplicateValidation_blocksDuplicateAndAllowsSelfEdit() {
+        ArrayList<Wallet> existing = new ArrayList<>();
+        existing.add(new Wallet(1L, "Tiền mặt", "CASH", 0L));
+        existing.add(new Wallet(2L, "Vietcombank", "BANK", 500_000L));
+
+        // Exact duplicate on create
+        ValidationResult exact = TransactionValidator.validateWallet("Tiền mặt", "CASH", "0", existing, -1L);
+        assertFalse(exact.isValid());
+        assertEquals(ErrorField.WALLET_NAME, exact.getField());
+        assertEquals(ErrorCode.DUPLICATE_WALLET_NAME, exact.getErrorCode());
+
+        // Case-insensitive + extra whitespace duplicate on create
+        ValidationResult caseAndSpace = TransactionValidator.validateWallet("  tiền   mặt ", "CASH", "0", existing, -1L);
+        assertFalse(caseAndSpace.isValid());
+        assertEquals(ErrorCode.DUPLICATE_WALLET_NAME, caseAndSpace.getErrorCode());
+
+        // ASCII case-insensitive duplicate
+        ValidationResult vcbDup = TransactionValidator.validateWallet("vietcombank", "BANK", "0", existing, -1L);
+        assertFalse(vcbDup.isValid());
+        assertEquals(ErrorCode.DUPLICATE_WALLET_NAME, vcbDup.getErrorCode());
+
+        // Editing self keeps same name -> allowed
+        ValidationResult selfEdit = TransactionValidator.validateWallet("Tiền mặt", "EWALLET", "100000", existing, 1L);
+        assertTrue(selfEdit.isValid());
+
+        // Renaming wallet 1 to wallet 2's name -> blocked
+        ValidationResult renameToOther = TransactionValidator.validateWallet("Vietcombank", "CASH", "0", existing, 1L);
+        assertFalse(renameToOther.isValid());
+        assertEquals(ErrorCode.DUPLICATE_WALLET_NAME, renameToOther.getErrorCode());
+
+        // New unique name -> allowed
+        ValidationResult unique = TransactionValidator.validateWallet("MoMo", "EWALLET", "0", existing, -1L);
+        assertTrue(unique.isValid());
+    }
+
+    @Test
+    public void suggestUniqueWalletName_appendsIncrementingSuffixWhenTaken() {
+        ArrayList<Wallet> existing = new ArrayList<>();
+        existing.add(new Wallet(1L, "Tiền mặt", "CASH", 0L));
+        existing.add(new Wallet(2L, "Tiền mặt 2", "CASH", 0L));
+
+        assertEquals("Tiền mặt 3", TransactionValidator.suggestUniqueWalletName("Tiền mặt", existing));
+        assertEquals("MoMo", TransactionValidator.suggestUniqueWalletName("MoMo", existing));
     }
 }

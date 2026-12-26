@@ -819,7 +819,10 @@ public class DashboardActivity extends AppCompatActivity {
                     String currentText = etWalletName.getText() != null
                             ? etWalletName.getText().toString().trim()
                             : "";
-                    String suggestion = typeLabels.get(position);
+                    String suggestion = TransactionValidator.suggestUniqueWalletName(
+                            typeLabels.get(position),
+                            cachedWallets
+                    );
                     if (firstCall || currentText.isEmpty() || currentText.equals(lastAutoName)) {
                         etWalletName.setText(suggestion);
                         etWalletName.setSelection(suggestion.length());
@@ -873,12 +876,23 @@ public class DashboardActivity extends AppCompatActivity {
                         String typeCode = walletTypes[spinnerWalletType.getSelectedItemPosition()].getCode();
 
                         TransactionValidator.ValidationResult result =
-                                TransactionValidator.validateWallet(rawName, typeCode, rawBalance);
+                                TransactionValidator.validateWallet(
+                                        rawName,
+                                        typeCode,
+                                        rawBalance,
+                                        cachedWallets,
+                                        isEdit ? existingWallet.getId() : -1L
+                                );
                         if (!result.isValid()) {
                             if (result.getField() == TransactionValidator.ErrorField.WALLET_NAME) {
-                                int errRes = (result.getErrorCode() == TransactionValidator.ErrorCode.WALLET_NAME_TOO_LONG)
-                                        ? R.string.error_wallet_name_too_long
-                                        : R.string.error_empty_wallet_name;
+                                int errRes;
+                                if (result.getErrorCode() == TransactionValidator.ErrorCode.WALLET_NAME_TOO_LONG) {
+                                    errRes = R.string.error_wallet_name_too_long;
+                                } else if (result.getErrorCode() == TransactionValidator.ErrorCode.DUPLICATE_WALLET_NAME) {
+                                    errRes = R.string.error_duplicate_wallet_name;
+                                } else {
+                                    errRes = R.string.error_empty_wallet_name;
+                                }
                                 tilWalletName.setError(getString(errRes));
                             } else {
                                 int errRes = (result.getErrorCode() == TransactionValidator.ErrorCode.WALLET_BALANCE_TOO_LARGE)
@@ -889,14 +903,15 @@ public class DashboardActivity extends AppCompatActivity {
                             return;
                         }
 
+                        String cleanName = rawName.trim().replaceAll("\\s+", " ");
                         boolean success;
                         if (isEdit) {
-                            existingWallet.setName(rawName.trim());
+                            existingWallet.setName(cleanName);
                             existingWallet.setWalletType(typeCode);
                             existingWallet.setInitialBalance(result.getParsedAmount());
                             success = databaseHelper.updateWallet(existingWallet);
                         } else {
-                            Wallet wallet = new Wallet(rawName.trim(), typeCode, result.getParsedAmount());
+                            Wallet wallet = new Wallet(cleanName, typeCode, result.getParsedAmount());
                             success = databaseHelper.insertWallet(wallet) > 0L;
                         }
 

@@ -353,6 +353,12 @@ public class AddEditTransactionActivity extends AppCompatActivity {
         boolean show = isCurrentTrackableDebtOrLoan();
         layoutDueDateSection.setVisibility(show ? View.VISIBLE : View.GONE);
         cbSettled.setVisibility(show && isEditMode() ? View.VISIBLE : View.GONE);
+        boolean alreadySettled = isEditMode() && existingTransaction != null && existingTransaction.isSettled();
+        if (alreadySettled) {
+            cbSettled.setChecked(true);
+        }
+        cbSettled.setEnabled(!alreadySettled);
+        cbSettled.setAlpha(alreadySettled ? 0.6f : 1.0f);
     }
 
     private void setupListeners() {
@@ -572,7 +578,8 @@ public class AddEditTransactionActivity extends AppCompatActivity {
         boolean settledToSave = false;
         if (isCurrentTrackableDebtOrLoan()) {
             dueDateToSave = selectedDueDate;
-            settledToSave = isEditMode() && cbSettled.isChecked();
+            boolean alreadySettled = isEditMode() && existingTransaction != null && existingTransaction.isSettled();
+            settledToSave = alreadySettled || (isEditMode() && cbSettled.isChecked());
         } else if (Category.isSettlementCategory(selectedCategoryCode)) {
             dueDateToSave = null;
             settledToSave = true;

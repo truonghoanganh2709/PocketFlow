@@ -1,9 +1,15 @@
 package com.example.pocketflow.activity;
 
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -18,6 +24,7 @@ import com.example.pocketflow.R;
 import com.example.pocketflow.adapter.TransactionAdapter;
 import com.example.pocketflow.business.FinanceCalculator;
 import com.example.pocketflow.database.TransactionDatabaseHelper;
+import com.example.pocketflow.model.Category;
 import com.example.pocketflow.model.Transaction;
 import com.example.pocketflow.model.TransactionType;
 import com.example.pocketflow.model.Wallet;
@@ -31,6 +38,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -46,12 +54,14 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
     private static final String STATE_HISTORY_FILTER = "state_history_filter";
     private static final String STATE_SELECTED_MONTH = "state_selected_month";
+    private static final String STATE_SEARCH_QUERY = "state_search_query";
 
     private TransactionDatabaseHelper databaseHelper;
     private FinancePreferences financePreferences;
     private TransactionAdapter adapter;
     private BottomNavigationView bottomNavigation;
 
+    private TextInputEditText etHistorySearch;
     private ChipGroup chipGroupFilter;
     private ImageButton btnHistoryPrevMonth;
     private TextView tvHistoryMonth;
@@ -62,6 +72,10 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
     private String currentFilter = TransactionType.FILTER_ALL;
     private String selectedMonthKey = null; // null = tất cả các tháng
+    private String searchQuery = "";
+    private ArrayList<Transaction> cachedTransactions = new ArrayList<>();
+    private Map<Long, String> cachedWalletNames = new HashMap<>();
+    private final Map<String, String> categoryLabelMap = new HashMap<>();
     private boolean isApplyingFilter = false;
     private AlertDialog deleteDialog;
 
@@ -72,6 +86,9 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
         databaseHelper = new TransactionDatabaseHelper(this);
         financePreferences = new FinancePreferences(this);
+        for (Category category : Category.values()) {
+            categoryLabelMap.put(category.getCode(), getString(category.getLabelResId()));
+        }
 
         if (savedInstanceState != null) {
             String restored = savedInstanceState.getString(STATE_HISTORY_FILTER);
@@ -80,6 +97,8 @@ public class TransactionHistoryActivity extends AppCompatActivity {
                     : financePreferences.getHistoryFilter();
             String restoredMonth = savedInstanceState.getString(STATE_SELECTED_MONTH);
             selectedMonthKey = DateUtils.isValidMonthKey(restoredMonth) ? restoredMonth : null;
+            String restoredQuery = savedInstanceState.getString(STATE_SEARCH_QUERY, "");
+            searchQuery = restoredQuery != null ? restoredQuery : "";
         } else {
             currentFilter = financePreferences.getHistoryFilter();
             String initialMonth = getIntent().getStringExtra(EXTRA_INITIAL_MONTH);
@@ -87,6 +106,10 @@ public class TransactionHistoryActivity extends AppCompatActivity {
         }
 
         bindViews();
+        if (!searchQuery.isEmpty()) {
+            etHistorySearch.setText(searchQuery);
+            etHistorySearch.setSelection(searchQuery.length());
+        }
         EdgeToEdgeUtils.applySystemBarInsetsWithBottomNav(
                 this,
                 findViewById(R.id.topBar),
@@ -118,6 +141,7 @@ public class TransactionHistoryActivity extends AppCompatActivity {
         if (selectedMonthKey != null) {
             outState.putString(STATE_SELECTED_MONTH, selectedMonthKey);
         }
+        outState.putString(STATE_SEARCH_QUERY, searchQuery);
     }
 
     @Override
@@ -131,6 +155,7 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
     private void bindViews() {
         bottomNavigation = findViewById(R.id.bottomNavigation);
+        etHistorySearch = findViewById(R.id.etHistorySearch);
         chipGroupFilter = findViewById(R.id.chipGroupFilter);
         btnHistoryPrevMonth = findViewById(R.id.btnHistoryPrevMonth);
         tvHistoryMonth = findViewById(R.id.tvHistoryMonth);
@@ -195,6 +220,37 @@ public class TransactionHistoryActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        etHistorySearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                searchQuery = s != null ? s.toString() : "";
+                applyFiltersAndRender();
+            }
+        });
+
+        etHistorySearch.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
+            public boolean onEditorAction(TextView v, int actionId, KeyEvent event) {
+                if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    v.clearFocus();
+                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                    if (imm != null) {
+                        imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    }
+                    return true;
+                }
+                return false;
+            }
+        });
+
         btnHistoryPrevMonth.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -277,29 +333,43 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
     public void refreshHistory() {
         updateMonthHeader();
-        ArrayList<Transaction> allTransactions = databaseHelper.getAllTransactions();
+        cachedTransactions = databaseHelper.getAllTransactions();
         ArrayList<Wallet> wallets = databaseHelper.getAllWallets();
         if (databaseHelper.didLastReadFail()) {
             Toast.makeText(this, R.string.toast_storage_read_failed, Toast.LENGTH_LONG).show();
         }
-        Map<Long, String> walletNames = new HashMap<>();
+        cachedWalletNames = new HashMap<>();
         for (Wallet wallet : wallets) {
-            walletNames.put(wallet.getId(), wallet.getName());
+            cachedWalletNames.put(wallet.getId(), wallet.getName());
         }
-        adapter.setWalletNameMap(walletNames);
+        adapter.setWalletNameMap(cachedWalletNames);
 
+        applyFiltersAndRender();
+    }
+
+    private void applyFiltersAndRender() {
         ArrayList<Transaction> monthFiltered = (selectedMonthKey != null)
-                ? FinanceCalculator.filterByMonth(allTransactions, selectedMonthKey)
-                : allTransactions;
-        ArrayList<Transaction> filtered = FinanceCalculator.filterByType(monthFiltered, currentFilter);
-        ArrayList<Transaction> sorted = FinanceCalculator.sortNewestFirst(filtered);
+                ? FinanceCalculator.filterByMonth(cachedTransactions, selectedMonthKey)
+                : cachedTransactions;
+        ArrayList<Transaction> typeFiltered = FinanceCalculator.filterByType(monthFiltered, currentFilter);
 
-        adapter.submitList(sorted);
+        String trimmedQuery = searchQuery == null ? "" : searchQuery.trim();
+        ArrayList<Transaction> result;
+        if (!trimmedQuery.isEmpty()) {
+            result = FinanceCalculator.searchTransactions(
+                    typeFiltered, trimmedQuery, categoryLabelMap, cachedWalletNames);
+        } else {
+            result = FinanceCalculator.sortNewestFirst(typeFiltered);
+        }
 
-        if (sorted.isEmpty()) {
+        adapter.submitList(result);
+
+        if (result.isEmpty()) {
             rvTransactionHistory.setVisibility(View.GONE);
             tvHistoryEmpty.setVisibility(View.VISIBLE);
-            tvHistoryEmpty.setText(resolveEmptyMessage(currentFilter));
+            tvHistoryEmpty.setText(!trimmedQuery.isEmpty()
+                    ? R.string.dashboard_search_empty
+                    : resolveEmptyMessage(currentFilter));
         } else {
             tvHistoryEmpty.setVisibility(View.GONE);
             rvTransactionHistory.setVisibility(View.VISIBLE);

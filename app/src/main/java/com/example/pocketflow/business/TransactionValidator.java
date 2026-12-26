@@ -2,8 +2,12 @@ package com.example.pocketflow.business;
 
 import com.example.pocketflow.model.Category;
 import com.example.pocketflow.model.TransactionType;
+import com.example.pocketflow.model.Wallet;
 import com.example.pocketflow.model.WalletType;
 import com.example.pocketflow.util.DateUtils;
+
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Kiểm tra hợp lệ dữ liệu đầu vào cho giao dịch, ngân sách tháng và ví tiền.
@@ -45,6 +49,7 @@ public final class TransactionValidator {
         BUDGET_TOO_LARGE,
         EMPTY_WALLET_NAME,
         WALLET_NAME_TOO_LONG,
+        DUPLICATE_WALLET_NAME,
         INVALID_WALLET_TYPE,
         INVALID_WALLET_BALANCE,
         NEGATIVE_WALLET_BALANCE,
@@ -180,7 +185,7 @@ public final class TransactionValidator {
     }
 
     public static ValidationResult validateWallet(String name, String walletType, String rawInitialBalance) {
-        String trimmedName = name == null ? "" : name.trim();
+        String trimmedName = name == null ? "" : name.trim().replaceAll("\\s+", " ");
         if (trimmedName.isEmpty()) {
             return ValidationResult.error(ErrorField.WALLET_NAME, ErrorCode.EMPTY_WALLET_NAME);
         }
@@ -214,6 +219,69 @@ public final class TransactionValidator {
             return ValidationResult.error(ErrorField.WALLET_BALANCE, ErrorCode.WALLET_BALANCE_TOO_LARGE);
         }
         return ValidationResult.ok(balance);
+    }
+
+    public static ValidationResult validateWallet(
+            String name,
+            String walletType,
+            String rawInitialBalance,
+            List<Wallet> existingWallets,
+            long excludeWalletId
+    ) {
+        ValidationResult base = validateWallet(name, walletType, rawInitialBalance);
+        if (!base.isValid()) {
+            return base;
+        }
+        if (isWalletNameDuplicate(name, existingWallets, excludeWalletId)) {
+            return ValidationResult.error(ErrorField.WALLET_NAME, ErrorCode.DUPLICATE_WALLET_NAME);
+        }
+        return base;
+    }
+
+    public static String normalizeWalletName(String name) {
+        if (name == null) {
+            return "";
+        }
+        return name.trim().replaceAll("\\s+", " ").toLowerCase(Locale.forLanguageTag("vi"));
+    }
+
+    public static boolean isWalletNameDuplicate(
+            String candidateName,
+            List<Wallet> existingWallets,
+            long excludeWalletId
+    ) {
+        String normalizedCandidate = normalizeWalletName(candidateName);
+        if (normalizedCandidate.isEmpty() || existingWallets == null) {
+            return false;
+        }
+        for (Wallet wallet : existingWallets) {
+            if (wallet == null || wallet.getId() == excludeWalletId) {
+                continue;
+            }
+            if (normalizedCandidate.equals(normalizeWalletName(wallet.getName()))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static String suggestUniqueWalletName(String baseName, List<Wallet> existingWallets) {
+        String cleanBase = baseName == null ? "" : baseName.trim().replaceAll("\\s+", " ");
+        if (cleanBase.isEmpty() || !isWalletNameDuplicate(cleanBase, existingWallets, -1L)) {
+            return cleanBase;
+        }
+        int suffix = 2;
+        while (true) {
+            String suffixStr = " " + suffix;
+            String truncatedBase = cleanBase.length() + suffixStr.length() > MAX_WALLET_NAME_LENGTH
+                    ? cleanBase.substring(0, MAX_WALLET_NAME_LENGTH - suffixStr.length()).trim()
+                    : cleanBase;
+            String candidate = truncatedBase + suffixStr;
+            if (!isWalletNameDuplicate(candidate, existingWallets, -1L)) {
+                return candidate;
+            }
+            suffix++;
+        }
     }
 
     public static ValidationResult validateActualWalletBalance(String rawActualBalance) {
