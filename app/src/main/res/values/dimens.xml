@@ -7,6 +7,7 @@
     <dimen name="spacing_lg">24dp</dimen>
     <dimen name="spacing_xl">32dp</dimen>
     <dimen name="dashboard_bottom_padding">96dp</dimen>
+    <dimen name="history_list_padding_end">16dp</dimen>
 
     <!-- Cards & Controls -->
     <dimen name="card_corner_radius">20dp</dimen>

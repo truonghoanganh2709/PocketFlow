@@ -22,7 +22,11 @@ public class CategoryBudgetStatus {
             if (budgetAmount == 0L) {
                 this.usagePercent = spentAmount > 0L ? 100 : 0;
             } else {
-                this.usagePercent = (int) Math.round((spentAmount * 100.0) / budgetAmount);
+                // Chặn trên để không tràn kiểu int khi ngân sách rất nhỏ
+                this.usagePercent = (int) Math.min(
+                        Integer.MAX_VALUE,
+                        Math.round((spentAmount * 100.0) / budgetAmount)
+                );
             }
         }
     }

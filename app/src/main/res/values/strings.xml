@@ -215,7 +215,7 @@
     <string name="wallet_delete_failed">Không thể xóa ví</string>
     <string name="wallet_delete_last_error">Phải giữ lại ít nhất 1 ví</string>
     <string name="dialog_delete_wallet_title">Xác nhận xóa ví</string>
-    <string name="dialog_delete_wallet_message">Xóa ví «%1$s»? Các giao dịch thuộc ví này (%2$d) sẽ được chuyển sang ví «%3$s».</string>
+    <string name="dialog_delete_wallet_message">Xóa ví «%1$s»? Các giao dịch thuộc ví này (%2$d) và số dư ban đầu sẽ được chuyển sang ví «%3$s».</string>
     <string name="error_empty_wallet_name">Vui lòng nhập tên ví</string>
     <string name="error_wallet_name_too_long">Tên ví tối đa 50 ký tự</string>
     <string name="error_invalid_wallet_balance">Số dư ban đầu phải là số lớn hơn hoặc bằng 0</string>

@@ -2,12 +2,12 @@ package com.example.pocketflow.activity;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isChecked;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static org.hamcrest.Matchers.not;
 
 import android.content.Context;
 
@@ -63,7 +63,7 @@ public class TransactionHistoryActivityTest {
 
             onView(withId(R.id.chipFilterExpense)).perform(click());
             onView(withText("Ăn trưa")).check(matches(isDisplayed()));
-            onView(withText("Lương tháng")).check(matches(not(isDisplayed())));
+            onView(withText("Lương tháng")).check(doesNotExist());
 
             scenario.recreate();
             onView(withId(R.id.chipFilterExpense)).check(matches(isChecked()));

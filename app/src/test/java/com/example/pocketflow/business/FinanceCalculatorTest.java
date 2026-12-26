@@ -66,6 +66,40 @@ public class FinanceCalculatorTest {
     }
 
     @Test
+    public void categoryPercentages_alwaysAddUpTo100() {
+        // Ba danh mục bằng nhau: làm tròn riêng từng mục chỉ cho tổng 99%
+        ArrayList<Transaction> equalParts = new ArrayList<>();
+        equalParts.add(new Transaction(1, "A", 100_000L, TransactionType.EXPENSE, Category.FOOD.getCode(), "2026-12-01"));
+        equalParts.add(new Transaction(2, "B", 100_000L, TransactionType.EXPENSE, Category.BILLS.getCode(), "2026-12-01"));
+        equalParts.add(new Transaction(3, "C", 100_000L, TransactionType.EXPENSE, Category.HEALTH.getCode(), "2026-12-01"));
+        assertEquals(100, sumPercentages(equalParts));
+
+        ArrayList<Transaction> samples = SampleDataHelper.buildSampleTransactions("2026-12-22");
+        assertEquals(100, sumPercentages(FinanceCalculator.filterByMonth(samples, "2026-12")));
+        assertEquals(100, sumPercentages(FinanceCalculator.filterByMonth(samples, "2026-11")));
+        assertEquals(0, sumPercentages(new ArrayList<>()));
+    }
+
+    private int sumPercentages(ArrayList<Transaction> list) {
+        int sum = 0;
+        for (CategorySummary summary : FinanceCalculator.calculateCategorySummaries(list)) {
+            sum += summary.getPercentage();
+        }
+        return sum;
+    }
+
+    @Test
+    public void usagePercent_doesNotOverflowWhenBudgetIsTiny() {
+        assertEquals(77, FinanceCalculator.calculateUsagePercent(3_000_000L, 2_310_000L));
+        assertEquals(150, FinanceCalculator.calculateUsagePercent(100_000L, 150_000L));
+        assertEquals(0, FinanceCalculator.calculateUsagePercent(0L, 0L));
+        assertEquals(100, FinanceCalculator.calculateUsagePercent(0L, 1L));
+        assertEquals(Integer.MAX_VALUE, FinanceCalculator.calculateUsagePercent(1L, 999_999_999_999L));
+        assertEquals(Integer.MAX_VALUE,
+                new CategoryBudgetStatus(Category.FOOD.getCode(), 1L, 999_999_999_999L).getUsagePercent());
+    }
+
+    @Test
     public void sampleDatasetOf24Transactions_respectsMonthBoundaries() {
         ArrayList<Transaction> samples = SampleDataHelper.buildSampleTransactions("2026-12-22");
         assertEquals(24, samples.size());

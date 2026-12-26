@@ -617,7 +617,15 @@ public class AddEditTransactionActivity extends AppCompatActivity {
         btnSaveTransaction.setEnabled(false);
 
         boolean success;
-        if (isEditMode()) {
+        boolean isSettlingNow = isEditMode()
+                && transaction.isTrackableDebtOrLoan()
+                && transaction.isSettled()
+                && existingTransaction != null
+                && !existingTransaction.isSettled();
+        if (isSettlingNow) {
+            transaction.setId(editingId);
+            success = databaseHelper.updateAndSettleTransaction(transaction, buildSettlementFor(transaction));
+        } else if (isEditMode()) {
             transaction.setId(editingId);
             success = databaseHelper.updateTransaction(transaction);
         } else {
@@ -625,7 +633,11 @@ public class AddEditTransactionActivity extends AppCompatActivity {
         }
 
         if (success) {
-            Toast.makeText(this, R.string.toast_transaction_saved, Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    isSettlingNow ? R.string.toast_settlement_success : R.string.toast_transaction_saved,
+                    Toast.LENGTH_SHORT
+            ).show();
             setResult(RESULT_OK);
             finish();
         } else {
@@ -633,6 +645,20 @@ public class AddEditTransactionActivity extends AppCompatActivity {
             btnSaveTransaction.setEnabled(true);
             Toast.makeText(this, R.string.toast_transaction_save_failed, Toast.LENGTH_LONG).show();
         }
+    }
+
+    /**
+     * Đánh dấu "Đã tất toán" trong form phải tạo giao dịch đối ứng giống như tất toán từ Tổng quan.
+     */
+    private Transaction buildSettlementFor(Transaction transaction) {
+        int descriptionRes = TransactionType.DEBT.equals(transaction.getType())
+                ? R.string.settlement_desc_repay
+                : R.string.settlement_desc_collect;
+        return FinanceCalculator.buildSettlementTransaction(
+                transaction,
+                DateUtils.getTodayIsoDate(),
+                getString(descriptionRes, transaction.getDescription())
+        );
     }
 
     private void showNegativeBalanceWarningDialog(
